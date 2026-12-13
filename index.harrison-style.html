@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aditya Rao Ghodke | Data Scientist and ML Engineer</title>
+<meta name="description" content="Aditya Rao Ghodke: Data Science and ML Engineer. MS Data Science at Texas A&M. LLM agents, RAG, data engineering and experimentation.">
+<meta name="claude:search" content="Aditya Rao Ghodke portfolio: projects, experience, research">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent:#4f46e5; --accent-2:#6366f1; --accent-soft:#eef0ff; --accent-ink:#ffffff;
+  --bg:#fafafb; --surface:#ffffff; --surface-2:#f4f4f7; --ink:#12131a; --muted:#5d6475; --line:#e6e7ee;
+  --good:#0f9d6b; --good-soft:#e6f6ef;
+  --shadow:0 1px 2px rgba(18,19,26,.04),0 8px 24px rgba(18,19,26,.05);
+  --radius:16px;
+}
+[data-theme="dark"]{
+  --accent:#818cf8; --accent-2:#a5b4fc; --accent-soft:#1d2040; --accent-ink:#0d0e16;
+  --bg:#0d0e14; --surface:#151620; --surface-2:#1b1d29; --ink:#eceef6; --muted:#9aa1b5; --line:#262838;
+  --good:#34d399; --good-soft:#10281f;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.muted{color:var(--muted)}
+h1,h2,h3,h4{line-height:1.2;letter-spacing:-.01em}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em}
+.brand img{width:26px;height:26px;border-radius:7px}
+.links{display:flex;gap:4px;margin-left:auto;align-items:center}
+.links a{padding:8px 12px;border-radius:10px;font-size:.92rem;color:var(--muted);font-weight:500}
+.links a:hover,.links a.on{color:var(--ink);background:var(--surface-2)}
+.icon-btn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:grid;place-items:center;font-size:1rem}
+.icon-btn:hover{border-color:var(--accent)}
+.menu-btn{display:none}
+
+/* hero */
+.hero{padding:72px 0 40px}
+.hero-grid{display:grid;grid-template-columns:200px 1fr;gap:48px;align-items:center}
+.portrait{width:200px;height:200px;border-radius:28px;object-fit:cover;object-position:center top;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--surface-2)}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.kicker::before{content:"";width:22px;height:2px;background:var(--accent);border-radius:2px}
+h1{font-size:clamp(2.4rem,5.5vw,3.9rem);font-weight:800;letter-spacing:-.03em;margin:12px 0 14px}
+.lede{font-size:1.18rem;color:var(--muted);max-width:640px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:34px 0 28px;max-width:720px}
+.stat{padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.stat b{display:block;font-size:1.35rem;letter-spacing:-.02em}
+.stat span{font-size:.86rem;color:var(--muted)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:600;font-size:.95rem;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-family:inherit;color:var(--ink)}
+.btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{background:var(--accent-2)}
+.btn,.card,.row{transition:border-color .15s,transform .15s,box-shadow .15s,background .15s}
+
+/* sections */
+section{padding:72px 0 8px}
+.sec-head{margin-bottom:8px}
+h2{font-size:clamp(1.7rem,3vw,2.2rem);font-weight:800;letter-spacing:-.025em}
+.sec-sub{color:var(--muted);max-width:640px;margin:6px 0 30px;font-size:1.02rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.78rem;padding:3px 10px;border-radius:8px;background:var(--surface-2);color:var(--muted);font-weight:500}
+.more{font-size:.9rem;font-weight:600;color:var(--accent)}
+.more:hover{text-decoration:underline}
+.muted{color:var(--muted)}
+
+/* education */
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;border-top:1px solid var(--line);padding-top:28px}
+.edu-item{display:flex;gap:16px}
+.edu-item img{width:48px;height:48px;border-radius:12px;object-fit:contain;background:#fff;border:1px solid var(--line);padding:5px;flex:none}
+.edu-item h3{font-size:1.08rem}
+.deg{font-weight:500;margin-top:2px}
+.meta{color:var(--muted);font-size:.9rem;margin:2px 0 8px}
+.course{color:var(--muted);font-size:.88rem}
+.course span{color:var(--ink);font-weight:600}
+
+/* experience timeline */
+.tl{position:relative;border-top:1px solid var(--line);padding-top:34px}
+.tl::before{content:"";position:absolute;left:23px;top:50px;bottom:30px;width:2px;background:linear-gradient(var(--accent),var(--line) 30%,var(--line));border-radius:2px}
+.tl-item{position:relative;padding-left:72px;padding-bottom:40px}
+.tl-item:last-child{padding-bottom:0}
+.tl-logo{position:absolute;left:0;top:0;width:48px;height:48px;border-radius:50%;object-fit:contain;background:#fff;border:2px solid var(--bg);box-shadow:0 0 0 1px var(--line);padding:6px}
+.tl-head{display:flex;gap:12px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.tl-head h3{font-size:1.15rem}
+.dates{font-size:.88rem;color:var(--muted);font-weight:500;white-space:nowrap}
+.tl-co{font-weight:600;margin:2px 0 12px}
+.tl-co .muted{font-weight:400}
+.tl ul{padding-left:18px;display:flex;flex-direction:column;gap:7px;font-size:.96rem}
+.tl li::marker{color:var(--accent)}
+.tl li strong{color:var(--accent);font-weight:700}
+.showmore{margin-top:12px;background:none;border:0;color:var(--accent);font-weight:600;font-size:.9rem;cursor:pointer;font-family:inherit;padding:0}
+.showmore:hover{text-decoration:underline}
+
+/* projects */
+.filters{display:flex;gap:6px 22px;flex-wrap:wrap;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.chip{border:0;background:none;color:var(--muted);padding:10px 0;font-size:.95rem;font-weight:600;cursor:pointer;font-family:inherit;border-bottom:2px solid transparent;margin-bottom:-1px}
+.chip em{font-style:normal;font-weight:500;opacity:.7;margin-left:5px}
+.chip:hover{color:var(--ink)}
+.chip.on{color:var(--ink);border-bottom-color:var(--accent)}
+.list{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:1fr 24px;gap:14px;padding:22px 10px;margin:0 -10px;border-bottom:1px solid var(--line);border-radius:12px;align-items:center}
+.row[hidden]{display:none}
+.row:hover{background:var(--surface)}
+.row h3{font-size:1.15rem;margin-bottom:5px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.live{font-size:.74rem;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--good-soft);color:var(--good)}
+.row p{color:var(--muted);font-size:.95rem;margin-bottom:8px;max-width:780px}
+.metric{font-size:.88rem;font-weight:600;color:var(--accent);margin-bottom:10px}
+.row-go{color:var(--muted);font-size:1.2rem;transition:transform .15s,color .15s}
+.row:hover .row-go{color:var(--accent);transform:translateX(3px)}
+.expand{margin-top:22px}
+
+/* skills */
+.sk{border-top:1px solid var(--line)}
+.sk-row{display:grid;grid-template-columns:210px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.sk-row h3{font-size:.98rem;padding-top:3px}
+.sk-row .tag{font-size:.84rem;padding:4px 11px;background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+
+/* research & awards */
+.sub-h{font-size:1.05rem;margin:6px 0 4px;color:var(--ink)}
+.rs{border-top:1px solid var(--line);margin-bottom:44px}
+.rs-row,.aw li{display:grid;grid-template-columns:130px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.when{font-size:.88rem;color:var(--muted);font-weight:500;padding-top:2px}
+.rs-row h3{font-size:1.05rem;margin-bottom:4px}
+.rs-row p{color:var(--muted);font-size:.95rem;margin-bottom:6px}
+.aw{list-style:none;border-top:1px solid var(--line)}
+.aw li{grid-template-columns:130px 1fr auto;align-items:baseline;padding:13px 0}
+.aw strong{font-weight:600}
+
+/* about */
+.about-body{max-width:700px}
+.about p{margin-bottom:14px;font-size:1.05rem}
+.contact{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 12px}
+.contact a{padding:9px 16px;border:1px solid var(--line);border-radius:10px;font-weight:600;font-size:.92rem;background:var(--surface)}
+.contact a:hover{border-color:var(--accent);color:var(--accent)}
+
+footer{border-top:1px solid var(--line);margin-top:72px;padding:36px 0 52px;color:var(--muted);font-size:.92rem}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.foot a{margin-left:18px}
+.foot a:hover{color:var(--accent)}
+
+/* case-study dialog */
+dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%}
+dialog::backdrop{background:rgba(10,11,18,.55);backdrop-filter:blur(3px)}
+.sheet{position:relative;margin:4vh auto;max-width:760px;max-height:92vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:34px 36px 32px;box-shadow:0 30px 80px rgba(0,0,0,.35);color:var(--ink)}
+.sheet .metric{margin:10px 0 0}
+.crumb{font-size:.84rem;color:var(--muted);margin-bottom:14px}
+.crumb a{color:var(--accent);font-weight:600;cursor:pointer}
+.sheet h2{font-size:1.8rem;margin:8px 0 10px}
+.sheet .badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.sheet .lead{font-size:1.08rem;color:var(--muted);margin-bottom:6px}
+.sheet h4{font-size:1rem;color:var(--ink);margin:24px 0 8px}
+.sheet p{margin-bottom:8px}
+.sheet ul{padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.sheet li::marker{color:var(--accent)}
+.sheet .stackrow{margin-top:4px}
+.sheet .btns{margin-top:26px}
+.close{position:absolute;top:16px;right:16px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-size:.9rem}
+.pn a{color:var(--accent);font-weight:600;cursor:pointer}
+
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr;gap:26px}
+  .portrait{width:132px;height:132px;border-radius:22px}
+  .featured{grid-template-columns:1fr}
+  .diagram{border-left:0;border-top:1px solid var(--line)}
+  .cards,.skills{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr}
+  .awards{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .menu-btn{display:grid;margin-left:auto}
+  .links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 24px 16px;margin:0}
+  .links.open{display:flex}
+  .links .icon-btn{align-self:flex-start;margin-top:6px}
+  .row{grid-template-columns:30px 1fr}
+  .row-go{display:none}
+  .job-head{flex-wrap:wrap}
+  .dates{margin-left:58px;width:100%}
+  .sheet{margin:0;max-height:100vh;border-radius:0;padding:28px 20px}
+  .featured .copy{padding:24px}
+}
+@media (max-width:760px){
+  .edu-grid{grid-template-columns:1fr;gap:28px}
+  .tl-item{padding-left:62px}
+  .tl-logo{width:42px;height:42px}
+  .tl::before{left:20px}
+  .tl-head{flex-direction:column;gap:2px}
+  .dates{margin:0!important;width:auto!important}
+  .sk-row{grid-template-columns:1fr;gap:8px}
+  .rs-row,.aw li{grid-template-columns:1fr;gap:4px}
+  .aw li{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="images/favicon.svg" alt=""><span>Aditya Rao Ghodke</span></a>
+    <button class="icon-btn menu-btn" id="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="#top" data-s="top">Home</a>
+      <a href="#education" data-s="education">Education</a>
+      <a href="#experience" data-s="experience">Experience</a>
+      <a href="#projects" data-s="projects">Projects</a>
+      <a href="#skills" data-s="skills">Skills</a>
+      <a href="#about" data-s="about">About</a>
+      <a href="Ghodke_AdityaRao_Resume.pdf" target="_blank" rel="noopener">R&eacute;sum&eacute;</a>
+      <button class="icon-btn" id="theme" aria-label="Toggle dark mode" title="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap hero-grid">
+    <img class="portrait" src="images/website_image.png" alt="Portrait of Aditya Rao Ghodke">
+    <div>
+      <span class="kicker">Data Scientist &amp; ML Engineer</span>
+      <h1>Aditya Rao Ghodke</h1>
+      <p class="lede">I build LLM agents and data systems that hold up on messy, real data, and I measure whether they work. MS Data Science at Texas A&amp;M, graduating May 2027.</p>
+      <div class="btns" style="margin-top:26px">
+        <a class="btn primary" href="#experience">View experience &darr;</a>
+        <a class="btn" href="https://github.com/ghodkeadityarao" target="_blank" rel="noopener">GitHub &nearr;</a>
+        <a class="btn" href="https://www.linkedin.com/in/ghodkeadityarao" target="_blank" rel="noopener">LinkedIn &nearr;</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head"><h2>Education</h2></div>
+    <p class="sec-sub">Where I study, and what I've studied.</p>
+    <div class="edu-grid"><article class="edu-item"><img src="images/tamu.png" alt="Texas A&amp;M University logo" loading="lazy"><div><h3>Texas A&amp;M University</h3><p class="deg">MS in Data Science (Computer Science)</p><p class="meta">College Station, Texas &middot; Aug 2025 to May 2027 &middot; GPA 4.0/4.0</p><p class="course"><span>Coursework</span> Information Storage &amp; Retrieval, AI, Reinforcement Learning, Big Data, Directed Studies (LLMs), Mathematical Foundations for Data Science</p></div></article><article class="edu-item"><img src="images/bu.png" alt="Bennett University logo" loading="lazy"><div><h3>Bennett University</h3><p class="deg">B.Tech in Computer Science Engineering</p><p class="meta">Greater Noida, India &middot; Sep 2021 to Jun 2025 &middot; CGPA 3.86/4.0</p><p class="course"><span>Coursework</span> Data Structures and Algorithms, Operating Systems, Statistics, Databases, Data Modeling, Undergraduate Research</p></div></article></div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head"><h2>Experience</h2></div>
+    <p class="sec-sub">Product analytics, data pipelines, experimentation and LLM tooling.</p>
+    <div class="tl">
+<article class="tl-item">
+  <img class="tl-logo" src="images/xometry.png" alt="Xometry logo" loading="lazy">
+  <div class="tl-body">
+    <div class="tl-head"><h3>Data Scientist Intern</h3><span class="dates">Jun 2026 to Dec 2026</span></div>
+    <p class="tl-co">Xometry <span class="muted">&middot; Boston, MA / Remote</span></p>
+    <ul><li>Built 2 Claude Code agents used by <strong>10+</strong> people: one publishes code analysis to Confluence weekly, one answers team questions from dbt and Snowflake code.</li><li>Rebuilt bot detection as daily, time-based logic, cutting falsely flagged users <strong>from 200 to around 30</strong>.</li><li>Built sessionization in dbt over 4 sources and <strong>20M</strong> events, now the single session source for product, analytics and data teams.</li><li class="extra" hidden>Consolidated 20 dbt models into 1, with unique and not null tests.</li><li class="extra" hidden>Analyzed a payments experiment on 188 partners using difference-in-differences with guardrail metrics.</li><li class="extra" hidden>Built Streamlit in Snowflake apps for bidding and sourcing, cutting sourcing app load time <strong>82%</strong>.</li><li class="extra" hidden>Built an LLM pipeline that groups feedback from <strong>250+</strong> partners by topic.</li></ul><button class="showmore" type="button" data-n="4">Show 4 more</button>
+  </div>
+</article>
+<article class="tl-item">
+  <img class="tl-logo" src="images/tamu.png" alt="Texas A&amp;M University logo" loading="lazy">
+  <div class="tl-body">
+    <div class="tl-head"><h3>Student Assistant (Data &amp; AI), Department of Statistics</h3><span class="dates">Jan 2026 to May 2026</span></div>
+    <p class="tl-co">Texas A&amp;M University <span class="muted">&middot; College Station, Texas</span></p>
+    <ul><li>Built a Python script that uses an LLM to find and fix accessibility issues in course files across <strong>4+</strong> courses, cutting manual editing time <strong>50%</strong>.</li></ul>
+  </div>
+</article>
+<article class="tl-item">
+  <img class="tl-logo" src="images/frontpage.jpeg" alt="Front Page logo" loading="lazy">
+  <div class="tl-body">
+    <div class="tl-head"><h3>Data Science Intern</h3><span class="dates">Mar 2025 to Jun 2025</span></div>
+    <p class="tl-co">Front Page <span class="muted">&middot; Bangalore, India</span></p>
+    <ul><li>Built near real-time BigQuery pipelines over <strong>1M+</strong> daily events, powering personalization signals for <strong>200K+</strong> active users and lifting engagement <strong>20%</strong>.</li><li>Trained user clustering models tracked in MLflow across 8 content verticals, raising notification open rates <strong>12%</strong> from before to after.</li></ul>
+  </div>
+</article>
+<article class="tl-item">
+  <img class="tl-logo" src="images/scaler.jpg" alt="Scaler logo" loading="lazy">
+  <div class="tl-body">
+    <div class="tl-head"><h3>Data Science Intern</h3><span class="dates">Jun 2024 to Dec 2024</span></div>
+    <p class="tl-co">Scaler <span class="muted">&middot; Bangalore, India</span></p>
+    <ul><li>Ran A/B experiments that raised visit to lead conversion from <strong>7%</strong> to <strong>14%</strong>.</li><li>Built Python data pipelines and rewrote slow SQL, cutting reporting latency <strong>40%</strong>.</li><li>Built an LLM-based SQL generator that turns plain English into queries across <strong>10+</strong> tables.</li><li>Built Power BI dashboards with automated data loads.</li></ul>
+  </div>
+</article>
+<article class="tl-item">
+  <img class="tl-logo" src="images/publicis.png" alt="Publicis Groupe logo" loading="lazy">
+  <div class="tl-body">
+    <div class="tl-head"><h3>Data Science Intern</h3><span class="dates">Apr 2023 to Jun 2023</span></div>
+    <p class="tl-co">Publicis Groupe <span class="muted">&middot; Noida, India</span></p>
+    <ul><li>Built time-series models on 10 years of daily NSE data, forecasting prices with ARIMA and SARIMA and volatility with GARCH.</li></ul>
+  </div>
+</article>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head"><h2>Projects</h2></div>
+    <p class="sec-sub">Agents, applied ML and simulations. Open any project for the short case study.</p>
+    <div class="filters" id="filters" role="toolbar" aria-label="Filter projects">
+      <button class="chip on" data-f="all">All<em>15</em></button>
+      <button class="chip" data-f="cat:Agents and LLMs">Agents and LLMs<em>8</em></button>
+      <button class="chip" data-f="cat:Applied ML">Applied ML<em>4</em></button>
+      <button class="chip" data-f="cat:Algorithms and simulation">Algorithms and simulation<em>3</em></button>
+      <button class="chip" data-f="demo">Live demos<em>10</em></button>
+    </div>
+    <div class="list" id="list">
+<a class="row" href="#p/data-question-agent" data-cat="Agents and LLMs" data-demo="1">
+  <div class="row-main">
+    <h3>Data Question Agent<span class="live">Live demo</span></h3>
+    <p>Ask a database questions in plain English. Gemini writes the SQL, which runs read-only behind three guardrail layers.</p>
+    <div class="metric">38/40 test questions correct &middot; 25/25 attacks stopped</div>
+    <div class="tags"><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">SQLite</span><span class="tag">Docker</span></div>
+  </div>
+  <span class="row-go" aria-hidden="true">&rarr;</span>
+</a>
+<a class="row" href="#p/contract-court" data-cat="Agents and LLMs" data-demo="1">
+  <div class="row-main">
+    <h3>Contract Court<span class="live">Live demo</span></h3>
+    <p>Finds which reports a data change will break, agrees a safe plan with the affected teams and enforces it as a contract.</p>
+    <div class="metric">763 impact tests &middot; 33 generated reports</div>
+    <div class="tags"><span class="tag">Databricks</span><span class="tag">Spark SQL</span><span class="tag">MLflow</span><span class="tag">Llama 3.3 70B</span><span class="tag">Streamlit</span></div>
+  </div>
+  <span class="row-go" aria-hidden="true">&rarr;</span>
+</a>
+<a class="row" href="#p/control-tower" data-cat="Agents and LLMs" data-demo="1">
+  <div class="row-main">
+    <h3>Wacky-Wheels Control Tower<span class="live">Live demo</span></h3>
+    <p>Agentic control tower for a just-in-time automaker, on mock enterprise systems, with every plan checked before it runs.</p>
+    <div class="metric">879 tool Calls, 0 failed &middot; 15 recorded events</div>
+    <div class="tags"><span class="tag">Python</span><span class="tag">Ollama</span><span class="tag">Qwen2.5 1.5B</span><span class="tag">networkx</span><span class="tag">Streamlit</span></div>
+  </div>
+  <span class="row-go" aria-hidden="true">&rarr;</span>
+</a>
+<a class="row" href="#p/zenvest" data-cat="Agents and LLMs" data-demo="1">
+  <div class="row-main">
+    <h3>Zenvest AI: ETF Recommender<span class="live">Live demo</span></h3>
+    <p>Turns a plain-English investment goal into explained ETF picks from 2,264 funds, using an LLM, XGBoost and SHAP.</p>
+    <div class="metric">42/42 goals read correctly &middot; 2,264 ETFs</div>
+    <div class="tags"></div>
+  </div>
+  <span class="row-go" aria-hidden="true">&rarr;</span>
+</a>
+<a class="row" href="#p/highway-drl" data-cat="Applied ML" data-demo="1">
+  <div class="row-main">
+    <h3>Highway Merging with Deep Reinforcement Learning<span class="live">Live demo</span></h3>
+    <p>DQN agents learn to merge onto a highway in simulation and are tested at changing traffic densities. CSCE 642 course project.</p>
+    <div class="metric">5.7% collision rate &middot; vs 13.4% Rule-Based</div>
+    <div class="tags"><span class="tag">Stable-Baselines3</span><span class="tag">PyTorch</span><span class="tag">Gymnasium</span><span class="tag">Gradio</span></div>
+  </div>
+  <span class="row-go" aria-hidden="true">&rarr;</span>
+</a>
+<a class="row" href="#p/chat-docs" data-cat="Agents and LLMs" data-demo="1">
+  <div class="row-main">
+    <h3>Chat With Documents<span class="live">Live demo</span></h3>
+    <p>Upload files, including scanned PDFs, and ask questions. Every answer cites its source.</p>
+    <div class="metric">90.5% right passage first &middot; vs 73.6% original</div>
+    <div class="tags"></div>
+  </div>
+  <span class="row-go" aria-hidden="true">&rarr;</span>
+</a>
+<a class="row" href="#p/k8s-chatbot" data-cat="Agents and LLMs" data-demo="1">
+  <div class="row-main">
+    <h3>Kubernetes Docs Chatbot<span class="live">Live demo</span></h3>
+    <p>Answers Kubernetes questions from 1,122 pages of official documentation with citations, using keyword and meaning-based search.</p>
+    <div class="metric">92.3% Top-5 hit rate &middot; 1,122 doc pages</div>
+    <div class="tags"></div>
+  </div>
+  <span class="row-go" aria-hidden="true">&rarr;</span>
+</a>
+<a class="row" href="#p/cityroutex" data-cat="Algorithms and simulation" data-demo="1">
+  <div class="row-main">
+    <h3>CityRouteX: Delhi Metro Route Planner<span class="live">Live demo</span></h3>
+    <p>Fastest and fewest-transfer routes across 244 stations and 9 lines, with fares.</p>
+    <div class="metric">244 Stations, 9 lines &middot; 39x faster</div>
+    <div class="tags"></div>
+  </div>
+  <span class="row-go" aria-hidden="true">&rarr;</span>
+</a>
+<a class="row" href="#p/resumate" data-cat="Applied ML" data-demo="0">
+  <div class="row-main">
+    <h3>ResuMate: Resume Analyzer</h3>
+    <p>Scores a resume out of 100 from 18 checks, shows the lines behind each lost point, matches a job post and suggests roles. No LLM.</p>
+    <div class="metric">18 Checks, scored /100 &middot; 83.6% role accuracy</div>
+    <div class="tags"></div>
+  </div>
+  <span class="row-go" aria-hidden="true">&rarr;</span>
+</a>
+<a class="row" href="#p/conv-chatbot" data-cat="Agents and LLMs" data-demo="1">
+  <div class="row-main">
+    <h3>Conversational AI Chatbot<span class="live">Live demo</span></h3>
+    <p>Flask chat app with streaming Gemini replies, instant answers for time, date and names, and rate limits.</p>
+    <div class="metric">104/105 test messages &middot; Streaming gemini replies</div>
+    <div class="tags"></div>
+  </div>
+  <span class="row-go" aria-hidden="true">&rarr;</span>
+</a>
+<a class="row" href="#p/house-edge" data-cat="Applied ML" data-demo="0">
+  <div class="row-main">
+    <h3>House Edge: Probabilistic Forecasting</h3>
+    <p>Bayesian model that forecasts slot-machine payout probabilities from spin history. NumPy only.</p>
+    <div class="metric">0.018 / 0.015 error &middot; vs 1.00 baseline</div>
+    <div class="tags"></div>
+  </div>
+  <span class="row-go" aria-hidden="true">&rarr;</span>
+</a>
+<a class="row" href="#p/doublestack" data-cat="Algorithms and simulation" data-demo="0">
+  <div class="row-main">
+    <h3>DoubleStack: Short Deck PLO5 Poker Bot</h3>
+    <p>Monte Carlo equity, opponent modelling and a small neural-network advisor.</p>
+    <div class="metric">Beat 4/4 baseline bots &middot; 22 practice opponents beaten</div>
+    <div class="tags"></div>
+  </div>
+  <span class="row-go" aria-hidden="true">&rarr;</span>
+</a>
+<a class="row" href="#p/blackjack" data-cat="Algorithms and simulation" data-demo="1">
+  <div class="row-main">
+    <h3>Blackjack Win Probability Calculator<span class="live">Live demo</span></h3>
+    <p>Simulated win odds over a 6-deck shoe, checked against an exact calculation (worst error 0.74 points).</p>
+    <div class="metric">6-Deck shoe &middot; 0.74 pt worst error</div>
+    <div class="tags"></div>
+  </div>
+  <span class="row-go" aria-hidden="true">&rarr;</span>
+</a>
+<a class="row" href="#p/stocks" data-cat="Applied ML" data-demo="0">
+  <div class="row-main">
+    <h3>Stock Forecasting Study</h3>
+    <p>Walk-forward tests of 10 models on 8 stocks. No price model beat repeating the last close, while volatility proved predictable.</p>
+    <div class="metric">10 Models, 8 stocks &middot; Walk-Forward tests</div>
+    <div class="tags"></div>
+  </div>
+  <span class="row-go" aria-hidden="true">&rarr;</span>
+</a>
+<a class="row" href="#p/loggpt" data-cat="Agents and LLMs" data-demo="0">
+  <div class="row-main">
+    <h3>LogGPT: IT Log Analyzer (co-built)</h3>
+    <p>Smart India Hackathon project exploring LLM-based log analysis with Logstash and Elasticsearch.</p>
+    <div class="metric">Smart india hackathon &middot; Logstash + elasticsearch</div>
+    <div class="tags"></div>
+  </div>
+  <span class="row-go" aria-hidden="true">&rarr;</span>
+</a>
+    </div>
+    <button class="btn expand" id="expand" type="button">Show all 15 projects</button>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head"><h2>Skills and tooling</h2></div>
+    <p class="sec-sub">What I reach for most.</p>
+    <div class="sk"><div class="sk-row"><h3>AI and ML</h3><div class="tags"><span class="tag">LLMs</span><span class="tag">RAG</span><span class="tag">AI Agents</span><span class="tag">Multi-Agent Systems</span><span class="tag">LangChain</span><span class="tag">FAISS</span><span class="tag">Hugging Face</span><span class="tag">Scikit-learn</span><span class="tag">XGBoost</span><span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">NLP</span><span class="tag">Computer Vision</span><span class="tag">Reinforcement Learning</span><span class="tag">Recommendation Systems</span><span class="tag">Time-Series Forecasting</span></div></div><div class="sk-row"><h3>AI tools</h3><div class="tags"><span class="tag">Claude Code</span><span class="tag">Cursor</span><span class="tag">Codex</span><span class="tag">Snowflake Cortex</span></div></div><div class="sk-row"><h3>Languages</h3><div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">C++</span><span class="tag">Java</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">R</span></div></div><div class="sk-row"><h3>Web</h3><div class="tags"><span class="tag">React</span><span class="tag">FastAPI</span><span class="tag">Flask</span><span class="tag">Streamlit</span></div></div><div class="sk-row"><h3>Data engineering</h3><div class="tags"><span class="tag">Snowflake</span><span class="tag">BigQuery</span><span class="tag">Databricks</span><span class="tag">dbt</span><span class="tag">Airflow</span><span class="tag">ETL</span><span class="tag">Sessionization</span><span class="tag">Bot Detection</span></div></div><div class="sk-row"><h3>Experimentation and statistics</h3><div class="tags"><span class="tag">A/B Testing</span><span class="tag">Difference-in-Differences</span><span class="tag">Hypothesis Testing</span><span class="tag">Bayesian Inference</span><span class="tag">Monte Carlo Simulation</span></div></div><div class="sk-row"><h3>Analytics</h3><div class="tags"><span class="tag">Excel</span><span class="tag">Google Sheets</span><span class="tag">Looker</span><span class="tag">Power BI</span><span class="tag">Tableau</span><span class="tag">Amplitude</span><span class="tag">Google Tag Manager</span><span class="tag">MLflow</span></div></div><div class="sk-row"><h3>Cloud and tools</h3><div class="tags"><span class="tag">Docker</span><span class="tag">AWS</span><span class="tag">Git</span><span class="tag">GitHub</span></div></div></div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <div class="sec-head"><h2>Research and awards</h2></div>
+    <p class="sec-sub">Papers and research projects, plus recognition from Bennett University.</p>
+    <h3 class="sub-h">Research</h3>
+    <div class="rs"><article class="rs-row"><span class="when">Paper</span><div><h3>Data-Driven Intra-City Navigation: Exploring Shortest and Fastest Routes via Dijkstra&#x27;s Algorithm</h3><p>IEEE ICPEICES 2024. Author, accepted and presented. With Dr. Shailendra Pratap Singh, Bennett University.</p><a class="more" href="#p/cityroutex">See the CityRouteX project &rarr;</a></div></article><article class="rs-row"><span class="when">In progress</span><div><h3>Multi-Agent AI Framework for Computing Education</h3><p>Texas A&amp;M, with Dr. Ming Xia. Building human-in-the-loop LLM teaching-assistant agents.</p></div></article><article class="rs-row"><span class="when">Undergrad</span><div><h3>Sleep Stage Classification of EEG Signals</h3><p>With Dr. Deepika Pantola. MLP performed best at 92.80% accuracy on a random split of chunks (not split by person).</p><a class="more" href="#p/sleep">Read the case study &rarr;</a></div></article><article class="rs-row"><span class="when">Project</span><div><h3>Object Detection in Dark Images</h3><p>YOLOv8n trained on 7,363 low-light ExDark images. Raw images scored 0.742 mAP50 against 0.701 with MIRNet, so enhancement did not help in this test.</p><a class="more" href="#p/object-detection">Read the case study &rarr;</a></div></article><article class="rs-row"><span class="when">Project</span><div><h3>Satellite Land Cover Mapping</h3><p>Unsupervised clustering of multispectral satellite imagery of Lucknow into barren land, urban area, vegetation and water, comparing 5 algorithms.</p><a class="more" href="#p/landcover">Read the case study &rarr;</a></div></article></div>
+    <h3 class="sub-h">Awards</h3>
+    <ul class="aw"><li><span class="when">2023 to 2024</span><strong>Dean&#x27;s List</strong><span class="muted">Bennett University. GPA 4.0.</span></li><li><span class="when">Dec 2023</span><strong>Top 3, Industrial Project Showcase</strong><span class="muted">Bennett University</span></li><li><span class="when">Sep 2023</span><strong>Smart India Hackathon, university-level finalist</strong><span class="muted">Bennett University</span></li><li><span class="when">Sep 2022</span><strong>Top 10 finalist, Comp-A-Thon hackathon</strong><span class="muted">Bennett University</span></li><li><span class="when">Aug 2021</span><strong>100% merit scholarship</strong><span class="muted">Bennett University</span></li><li><span class="when">School</span><strong>Mathematics Olympiad</strong><span class="muted">State top 550</span></li><li><span class="when">School</span><strong>International English Olympiad</strong><span class="muted">Top 3 in school</span></li></ul>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="wrap">
+    <div class="sec-head"><h2>About me</h2></div>
+    <div class="about-body" style="margin-top:24px">
+      <p>I'm a Data Science graduate student at Texas A&amp;M University, working on LLMs, AI agents, machine learning and data engineering. I like building systems that hold up on messy, real data, and measuring whether they work.</p>
+      <p>At Xometry, as a Data Scientist Intern, I built Claude Code agents, rebuilt bot detection and sessionization, and shipped Streamlit apps used across teams. Before that I held data science internships at Front Page, Scaler and Publicis Groupe, and worked as a Student Assistant in Texas A&amp;M's Department of Statistics. My undergraduate research on intra-city navigation was accepted and presented at IEEE ICPEICES 2024.</p>
+      <div class="contact">
+        <a href="mailto:ghodkeaditya0909@gmail.com">Email me</a>
+        <a href="https://github.com/ghodkeadityarao" target="_blank" rel="noopener">GitHub &nearr;</a>
+        <a href="https://www.linkedin.com/in/ghodkeadityarao" target="_blank" rel="noopener">LinkedIn &nearr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>Aditya Rao Ghodke &middot; College Station, Texas</span>
+    <span><a href="https://github.com/ghodkeadityarao" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/ghodkeadityarao" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:ghodkeaditya0909@gmail.com">Email</a></span>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlg-title"><div class="sheet" id="sheet"></div></dialog>
+
+<script>
+var P = {"data-question-agent": {"title": "Data Question Agent", "cat": "Agents and LLMs", "badges": ["Agentic", "Guardrails"], "stack": ["FastAPI", "React", "TypeScript", "SQLite", "Docker"], "secs": [["Overview", "<p>Ask a database questions in plain English. Gemini writes the SQL, which runs read-only behind three guardrail layers. React and TypeScript front end streams each query and safety check, with sortable tables, charts and history.<\/p>"], ["Highlights", "<ul>\n<li>38 of 40 test questions correct in one run, 25 of 25 attacks stopped.<\/li>\n<\/ul>"]], "links": {"code": "https://github.com/ghodkeadityarao/Data-Question-Agent", "demo": "https://data-question-agent.onrender.com/"}, "lead": "Ask a database questions in plain English. Gemini writes the SQL, which runs read-only behind three guardrail layers."}, "contract-court": {"title": "Contract Court", "cat": "Agents and LLMs", "badges": ["Agentic", "Data contracts"], "stack": ["Databricks", "Spark SQL", "MLflow", "Llama 3.3 70B", "Streamlit"], "secs": [["Overview", "<p>Finds which reports a data change will break, agrees a safe plan with the affected teams and enforces it as a contract.<\/p>"], ["Highlights", "<ul>\n<li>763 impact tests across 16 sample tables and 33 generated reports.<\/li>\n<\/ul>"]], "links": {"code": "https://github.com/ghodkeadityarao/Contract-Court", "demo": "https://contract-court.streamlit.app/"}, "lead": "Finds which reports a data change will break, agrees a safe plan with the affected teams and enforces it as a contract."}, "control-tower": {"title": "Wacky-Wheels Control Tower", "cat": "Agents and LLMs", "badges": ["Agentic", "Local LLM"], "stack": ["Python", "Ollama", "Qwen2.5 1.5B", "networkx", "Streamlit"], "secs": [["Overview", "<p>Agentic control tower for a just-in-time automaker, on mock enterprise systems. A local LLM reads events, a knowledge graph grounds them and every plan is checked before it runs.<\/p>"], ["Highlights", "<ul>\n<li>879 tool calls with 0 failed in a recorded run of 15 events.<\/li>\n<\/ul>"]], "links": {"code": "https://github.com/ghodkeadityarao/Wacky-Wheels-Control-Tower", "demo": "https://wacky-wheels-control-tower.streamlit.app/"}, "lead": "Agentic control tower for a just-in-time automaker, on mock enterprise systems, with every plan checked before it runs."}, "zenvest": {"title": "Zenvest AI: ETF Recommender", "cat": "Agents and LLMs", "badges": ["LLM + XGBoost", "Explainable"], "stack": [], "secs": [["Overview", "<p>Turns a plain-English investment goal into explained ETF picks from 2,264 funds. An LLM reads the goal, XGBoost ranks the funds and SHAP explains the ranking.<\/p>"], ["Highlights", "<ul>\n<li>LLM read all 42 labelled test goals correctly. Risk levels ordered correctly in 21 of 24 test groups.<\/li>\n<li>Fund data is a March 2023 snapshot.<\/li>\n<\/ul>"]], "links": {"code": "https://github.com/ghodkeadityarao/Zenvest-AI", "demo": "https://zenvest-ai.onrender.com/"}, "lead": "Turns a plain-English investment goal into explained ETF picks from 2,264 funds, using an LLM, XGBoost and SHAP."}, "highway-drl": {"title": "Highway Merging with Deep Reinforcement Learning", "cat": "Applied ML", "badges": ["Reinforcement learning", "Course project"], "stack": ["Stable-Baselines3", "PyTorch", "Gymnasium", "Gradio"], "secs": [["Overview", "<p>DQN agents learn to merge onto a highway in simulation and are tested at changing traffic densities. CSCE 642 course project.<\/p>"], ["Highlights", "<ul>\n<li>Collision rate of 5.7% for the best agent, against 13.4% for a rule-based driver and 67.2% for a random policy.<\/li>\n<li>A time-to-collision shield cut a weak agent's collision rate from 44.7% to 21.0%.<\/li>\n<\/ul>"]], "links": {"code": "https://github.com/ghodkeadityarao/highway-merge-drl", "demo": "https://ghodkeaditya-highway-merge-drl.hf.space"}, "lead": "DQN agents learn to merge onto a highway in simulation and are tested at changing traffic densities. CSCE 642 course project."}, "chat-docs": {"title": "Chat With Documents", "cat": "Agents and LLMs", "badges": ["RAG"], "stack": [], "secs": [["Overview", "<p>Upload files, including scanned PDFs, and ask questions. Every answer cites its source.<\/p>"], ["Highlights", "<ul>\n<li>Right passage first for 90.5% of 2,000 SQuAD test questions, against 73.6% for the original version.<\/li>\n<\/ul>"]], "links": {"code": "https://github.com/ghodkeadityarao/Chat-With-Documents", "demo": "https://ask-any-document.streamlit.app/"}, "lead": "Upload files, including scanned PDFs, and ask questions. Every answer cites its source."}, "k8s-chatbot": {"title": "Kubernetes Docs Chatbot", "cat": "Agents and LLMs", "badges": ["RAG"], "stack": [], "secs": [["Overview", "<p>Answers Kubernetes questions from 1,122 pages of official documentation with citations, combining keyword and meaning-based search.<\/p>"], ["Highlights", "<ul>\n<li>Right page in the top 5 for 92.3% of 78 test questions.<\/li>\n<\/ul>"]], "links": {"code": "https://github.com/ghodkeadityarao/Kubernetes-Specific-Chatbot", "demo": "https://kubernetes-chatbot.streamlit.app/"}, "lead": "Answers Kubernetes questions from 1,122 pages of official documentation with citations, using keyword and meaning-based search."}, "cityroutex": {"title": "CityRouteX: Delhi Metro Route Planner", "cat": "Algorithms and simulation", "badges": ["IEEE ICPEICES 2024"], "stack": [], "secs": [["Overview", "<p>Fastest and fewest-transfer routes across 244 stations and 9 lines, with fares.<\/p>"], ["Highlights", "<ul>\n<li>Matched networkx on all 59,292 station pairs and ran 39 times faster than the original version.<\/li>\n<\/ul>"]], "links": {"code": "https://github.com/ghodkeadityarao/CityRouteX-Optimizing-Intra-City-Navigation-using-Dijkstra-s-Algorithm", "demo": "https://cityroutex-delhi-metro.onrender.com/"}, "lead": "Fastest and fewest-transfer routes across 244 stations and 9 lines, with fares."}, "resumate": {"title": "ResuMate: Resume Analyzer", "cat": "Applied ML", "badges": ["No LLM"], "stack": [], "secs": [["Overview", "<p>Scores a resume out of 100 from 18 checks, shows the lines behind each lost point, matches a job post and suggests roles. No LLM.<\/p>"], ["Highlights", "<ul>\n<li>Role suggestions 83.6% accurate on unseen resumes.<\/li>\n<\/ul>"]], "links": {"code": "https://github.com/ghodkeadityarao/ResuMate-The-Effortless-Resume-Analysis-Tool"}, "lead": "Scores a resume out of 100 from 18 checks, shows the lines behind each lost point, matches a job post and suggests roles. No LLM."}, "conv-chatbot": {"title": "Conversational AI Chatbot", "cat": "Agents and LLMs", "badges": ["Streaming"], "stack": [], "secs": [["Overview", "<p>Flask chat app with streaming Gemini replies, instant answers for time, date and names, and rate limits.<\/p>"], ["Highlights", "<ul>\n<li>104 of 105 hand-written test messages handled correctly by the quick-answer rules.<\/li>\n<\/ul>"]], "links": {"code": "https://github.com/ghodkeadityarao/Conversational-AI-Chatbot", "demo": "https://conv-ai-chatbot.onrender.com"}, "lead": "Flask chat app with streaming Gemini replies, instant answers for time, date and names, and rate limits."}, "house-edge": {"title": "House Edge: Probabilistic Forecasting", "cat": "Applied ML", "badges": ["Bayesian"], "stack": [], "secs": [["Overview", "<p>Bayesian model that forecasts slot-machine payout probabilities from spin history. NumPy only.<\/p>"], ["Highlights", "<ul>\n<li>Normalized error of 0.018 and 0.015 on 2 datasets, against a baseline of 1.00.<\/li>\n<\/ul>"]], "links": {"code": "https://github.com/ghodkeadityarao/House-Edge"}, "lead": "Bayesian model that forecasts slot-machine payout probabilities from spin history. NumPy only."}, "doublestack": {"title": "DoubleStack: Short Deck PLO5 Poker Bot", "cat": "Algorithms and simulation", "badges": ["Poker bot"], "stack": [], "secs": [["Overview", "<p>Monte Carlo equity, opponent modelling and a small neural-network advisor.<\/p>"], ["Highlights", "<ul>\n<li>Beat all 4 baseline bots and all 22 practice opponents in local matches.<\/li>\n<\/ul>"]], "links": {"code": "https://github.com/ghodkeadityarao/DoubleStack-PLO5-Bot"}, "lead": "Monte Carlo equity, opponent modelling and a small neural-network advisor."}, "blackjack": {"title": "Blackjack Win Probability Calculator", "cat": "Algorithms and simulation", "badges": ["Simulation"], "stack": [], "secs": [["Overview", "<p>Simulated win odds over a 6-deck shoe, checked against an exact calculation (worst error 0.74 points).<\/p>"]], "links": {"code": "https://github.com/ghodkeadityarao/Blackjack-Win-Probability", "demo": "https://blackjackwinprobability.streamlit.app"}, "lead": "Simulated win odds over a 6-deck shoe, checked against an exact calculation (worst error 0.74 points)."}, "stocks": {"title": "Stock Forecasting Study", "cat": "Applied ML", "badges": ["Time series"], "stack": [], "secs": [["Overview", "<p>Walk-forward tests of 10 models on 8 stocks. No price model beat repeating the last close, while volatility proved predictable.<\/p>"]], "links": {"code": "https://github.com/ghodkeadityarao/Stocks-Prediction-Using-Time-Series-Model"}, "lead": "Walk-forward tests of 10 models on 8 stocks. No price model beat repeating the last close, while volatility proved predictable."}, "loggpt": {"title": "LogGPT: IT Log Analyzer (co-built)", "cat": "Agents and LLMs", "badges": ["Co-built", "Hackathon"], "stack": [], "secs": [["Overview", "<p>Smart India Hackathon project exploring LLM-based log analysis with Logstash and Elasticsearch.<\/p>"]], "links": {"code": "https://github.com/ghodkeadityarao/SIH-LogGPT"}, "lead": "Smart India Hackathon project exploring LLM-based log analysis with Logstash and Elasticsearch."}, "sleep": {"title": "Sleep Stage Classification of EEG Signals", "cat": "Research", "badges": ["Research"], "stack": [], "secs": [["Overview", "<p>Sleep-EDF recordings split into 30-second chunks, time-frequency features, 5 classifiers.<\/p>"], ["Highlights", "<ul>\n<li>Used the Sleep-EDF dataset containing EEG recordings totaling 23.6 hours.<\/li>\n<li>Extracted time-frequency features using Pseudo Wigner-Ville Distribution and fed them to the classifiers as images.<\/li>\n<li>Compared Logistic Regression, KNN, Decision Trees, Random Forest and MLP.<\/li>\n<li>MLP performed best at 92.80% accuracy on a random split of chunks (not split by person).<\/li>\n<\/ul>"]], "links": {"code": "https://github.com/ghodkeadityarao/Sleep-Stage-Classification-of-EEG-Signals"}, "lead": "Sleep-EDF recordings split into 30-second chunks, time-frequency features and 5 classifiers."}, "object-detection": {"title": "Object Detection in Dark Images", "cat": "Research", "badges": ["Research", "Computer vision"], "stack": [], "secs": [["Overview", "<p>YOLOv8n trained on NVIDIA GPUs over 7,363 low-light images from ExDark, comparing raw and MIRNet-enhanced input.<\/p>"], ["Highlights", "<ul>\n<li>Raw images scored 0.742 mAP50 against 0.701 with MIRNet, so enhancement did not help in this test.<\/li>\n<\/ul>"]], "links": {"code": "https://github.com/ghodkeadityarao/Object-Detection-in-Dark-Images"}, "lead": "YOLOv8n trained on 7,363 low-light ExDark images, comparing raw and MIRNet-enhanced input."}, "landcover": {"title": "Satellite Land Cover Mapping", "cat": "Research", "badges": ["Research", "Unsupervised"], "stack": [], "secs": [["Objective", "<p>To classify land cover in multispectral satellite imagery of Lucknow, India into barren land, urban area, vegetation, and water using unsupervised clustering, without relying on labeled training data.<\/p>"], ["Approach", "<ul>\n<li>Collected multispectral satellite imagery of Lucknow and extracted spectral bands 2, 3, and 4, corresponding to key wavelengths for surface-feature analysis.<\/li>\n<li>Read each band with the rasterio library and stacked them into a single multi-band raster array.<\/li>\n<li>Reshaped the stacked array into a tabular (pixel × band) format suitable for clustering algorithms.<\/li>\n<li>Implemented and compared five clustering algorithms: K-Means, Fuzzy C-Means, DBSCAN, Mini-Batch K-Means, and Bisecting K-Means.<\/li>\n<\/ul>"], ["Results", "<ul>\n<li>K-Means identified four land cover classes: Urban Area (21.5%), Vegetation (21.0%), Barren Land (20.7%), and Water (10.2%), with the remainder attributable to no-data gaps from the satellite's tilted scan path.<\/li>\n<li>Fuzzy C-Means produced a comparable breakdown: Vegetation (25.7%), Water (20.0%), Urban Area (19.7%), and Barren Land (13.0%).<\/li>\n<li>On the full image, the unsupervised approach outperformed a supervised baseline run on cropped subsets; DBSCAN proved infeasible on the full image due to memory constraints.<\/li>\n<\/ul>"]], "links": {}, "lead": "Unsupervised clustering of multispectral satellite imagery of Lucknow into barren land, urban area, vegetation and water, comparing 5 algorithms."}};
+var ORDER = Object.keys(P);
+
+/* theme */
+(function(){
+  var root=document.documentElement, saved=null;
+  try{saved=localStorage.getItem('theme')}catch(e){}
+  var dark = saved ? saved==='dark' : (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  root.setAttribute('data-theme', dark?'dark':'light');
+  document.getElementById('theme').addEventListener('click',function(){
+    var d = root.getAttribute('data-theme')!=='dark';
+    root.setAttribute('data-theme', d?'dark':'light');
+    try{localStorage.setItem('theme', d?'dark':'light')}catch(e){}
+  });
+})();
+
+/* mobile menu */
+var menu=document.getElementById('menu'), links=document.getElementById('links');
+menu.addEventListener('click',function(){var o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+links.addEventListener('click',function(e){if(e.target.tagName==='A')links.classList.remove('open')});
+
+/* projects: filter + collapse */
+var rows=[].slice.call(document.querySelectorAll('#list .row')), LIMIT=8, expanded=false, current='all';
+var expandBtn=document.getElementById('expand');
+function matches(r,f){return f==='all'||(f==='demo'&&r.dataset.demo==='1')||(f.indexOf('cat:')===0&&r.dataset.cat===f.slice(4))}
+function apply(){
+  var n=0, total=rows.filter(function(r){return matches(r,current)}).length;
+  var limited = current==='all' && !expanded;
+  rows.forEach(function(r){var ok=matches(r,current); if(ok)n++; r.hidden=!(ok&&(!limited||n<=LIMIT))});
+  expandBtn.hidden=!limited;
+}
+document.getElementById('filters').addEventListener('click',function(e){
+  var b=e.target.closest('.chip'); if(!b) return;
+  [].forEach.call(this.children,function(c){c.classList.toggle('on',c===b)});
+  current=b.getAttribute('data-f'); apply();
+});
+expandBtn.addEventListener('click',function(){expanded=true;apply()});
+apply();
+
+/* experience: show more */
+[].forEach.call(document.querySelectorAll('.showmore'),function(b){
+  b.addEventListener('click',function(){
+    var ul=b.previousElementSibling, open=b.dataset.open!=='1';
+    [].forEach.call(ul.querySelectorAll('.extra'),function(li){li.hidden=!open});
+    b.dataset.open=open?'1':'0'; b.textContent=open?'Show less':'Show '+b.dataset.n+' more';
+  });
+});
+
+/* case study dialog */
+var dlg=document.getElementById('dlg'), sheet=document.getElementById('sheet');
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function render(id){
+  var p=P[id], i=ORDER.indexOf(id), prev=P[ORDER[i-1]], next=P[ORDER[i+1]];
+  var h='<button class="icon-btn close" id="x" aria-label="Close">&times;</button>';
+  h+='<div class="crumb"><a data-close>Home</a> / <a data-close>'+(p.cat==='Research'?'Research':'Projects')+'</a> / '+esc(p.title)+'</div>';
+  h+='<h2 id="dlg-title">'+esc(p.title)+'</h2>';
+  if(p.links.demo) h+='<div class="badges"><span class="live">Live demo</span></div>';
+  h+='<p class="lead">'+esc(p.lead)+'</p>';
+  p.secs.forEach(function(s){ if(s[0]==='Overview') return; h+='<h4>'+esc(s[0])+'</h4>'+s[1]; });
+  if(p.stack.length) h+='<h4>Stack</h4><div class="tags stackrow">'+p.stack.map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join('')+'</div>';
+  h+='<div class="btns">';
+  if(p.links.demo) h+='<a class="btn primary" href="'+p.links.demo+'" target="_blank" rel="noopener">Open the live demo &nearr;</a>';
+  if(p.links.code) h+='<a class="btn'+(p.links.demo?'':' primary')+'" href="'+p.links.code+'" target="_blank" rel="noopener">View code on GitHub &nearr;</a>';
+  h+='<a class="btn" data-close>'+(p.cat==='Research'?'Back':'All projects')+'</a></div>';
+  h+='<div class="pn"><span>'+(prev?'<a data-go="'+ORDER[i-1]+'">&larr; '+esc(prev.title)+'</a>':'')+'</span><span>'+(next?'<a data-go="'+ORDER[i+1]+'">'+esc(next.title)+' &rarr;</a>':'')+'</span></div>';
+  sheet.innerHTML=h; sheet.scrollTop=0;
+}
+var lastY=0, lastCat='';
+function route(){
+  var m=location.hash.match(/^#p\/([\w-]+)$/);
+  if(m && P[m[1]]){
+    if(!dlg.open){lastY=window.scrollY; dlg.showModal(); document.body.style.overflow='hidden'}
+    lastCat=P[m[1]].cat; render(m[1]);
+  } else if(dlg.open){ dlg.close(); }
+}
+function closeAll(){
+  if(/^#p\//.test(location.hash)){ history.replaceState(null,'',location.pathname+location.search+(lastCat==='Research'?'#research':'#projects')); }
+  if(dlg.open) dlg.close();
+  var t=document.getElementById(lastCat==='Research'?'research':'projects'); if(t) t.scrollIntoView();
+}
+dlg.addEventListener('close',function(){document.body.style.overflow=''; if(/^#p\//.test(location.hash)) history.replaceState(null,'',location.pathname+location.search+(lastCat==='Research'?'#research':'#projects'))});
+dlg.addEventListener('click',function(e){
+  if(e.target===dlg||e.target.id==='x'||e.target.hasAttribute('data-close')){closeAll();return}
+  var g=e.target.getAttribute&&e.target.getAttribute('data-go'); if(g){location.hash='#p/'+g}
+});
+window.addEventListener('hashchange',route);
+route();
+
+/* active nav */
+var secs=['education','experience','projects','skills','about'].map(function(i){return document.getElementById(i)});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){[].forEach.call(links.querySelectorAll('a'),function(a){a.classList.toggle('on',a.dataset.s===e.target.id)})}
+  })},{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(function(s){io.observe(s)});
+}
+</script>
+</body>
+</html>

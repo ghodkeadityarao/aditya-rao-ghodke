@@ -1,594 +1,157 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aditya Rao Ghodke | Data Science and ML Engineer</title>
-    <meta name="description" content="Aditya Rao Ghodke is an MS Data Science student at Texas A&amp;M University building LLM, retrieval and machine learning systems. Projects, experience and research.">
-    <link rel="canonical" href="https://ghodkeadityarao.github.io/aditya-rao-ghodke/">
-    <meta name="theme-color" content="#5865f2">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Aditya Rao Ghodke | Data Science and ML Engineer">
-    <meta property="og:description" content="MS Data Science student at Texas A&amp;M University building LLM, retrieval and machine learning systems.">
-    <meta property="og:url" content="https://ghodkeadityarao.github.io/aditya-rao-ghodke/">
-    <meta property="og:image" content="https://ghodkeadityarao.github.io/aditya-rao-ghodke/images/website_image.jpg">
-    <meta name="twitter:card" content="summary">
-    <script type="application/ld+json">
-    {"@context": "https://schema.org", "@type": "Person", "name": "Aditya Rao Ghodke",
-      "jobTitle": "Data Science Student and ML Engineer", "url": "https://ghodkeadityarao.github.io/aditya-rao-ghodke/",
-      "affiliation": {"@type": "CollegeOrUniversity", "name": "Texas A&M University"},
-      "sameAs": ["https://github.com/ghodkeadityarao", "https://www.linkedin.com/in/ghodkeadityarao"]}
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --primary: #5865f2;
-            --primary-dark: #4650d6;
-            --secondary: #8b5cf6;
-            --accent: #5865f2;
-            --bg: #f7f7fb;
-            --surface: #ffffff;
-            --surface-alt: #f1f1f8;
-            --ink: #14151f;
-            --gray: #5b6472;
-            --text: #1a1c27;
-            --neon-blue: #5865f2;
-            --neon-purple: #8b5cf6;
-            --neon-orange: #5865f2;
-            /* kept for any stray reference; not used for page background anymore */
-            --dark: var(--bg);
-            --dark-light: var(--surface);
-            --dark-lighter: var(--surface-alt);
-            --light: var(--text);
-            --white: var(--text);
-        }
-
-        body {
-            font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-            line-height: 1.6;
-            color: var(--text);
-            background: var(--bg);
-            overflow-x: hidden;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-
-        /* Hero Section - light theme */
-        .hero {
-            background: var(--bg);
-            color: var(--text);
-            padding: 0;
-            position: relative;
-            overflow: hidden;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-        }
-
-        /* Soft ambient background - a single static gradient wash, no scrolling grid */
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image:
-                radial-gradient(circle at 15% 20%, rgba(124, 140, 255, 0.10), transparent 45%),
-                radial-gradient(circle at 85% 75%, rgba(159, 122, 234, 0.08), transparent 45%),
-                linear-gradient(rgba(124, 140, 255, 0.025) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(124, 140, 255, 0.025) 1px, transparent 1px);
-            background-size: auto, auto, 60px 60px, 60px 60px;
-        }
-
-        /* Single slow-drifting gradient orb for depth */
-        .gradient-orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(100px);
-            opacity: 0.16;
-            animation: float 34s ease-in-out infinite;
-        }
-
-        .orb-1 {
-            width: 560px;
-            height: 560px;
-            background: radial-gradient(circle, var(--neon-blue), transparent);
-            top: -15%;
-            left: -10%;
-        }
-
-        @keyframes float {
-            0%, 100% {
-                transform: translate(0, 0) scale(1);
-            }
-            50% {
-                transform: translate(30px, 20px) scale(1.05);
-            }
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            width: 100%;
-        }
-
-        .hero-profile {
-            display: flex;
-            align-items: center;
-            gap: 4rem;
-            margin-bottom: 3rem;
-        }
-
-        .profile-image-container {
-            position: relative;
-        }
-
-        .profile-image {
-            width: 200px;
-            height: 200px;
-            border-radius: 50%;
-            border: 2px solid rgba(124, 140, 255, 0.6);
-            box-shadow:
-                0 0 0 8px rgba(124, 140, 255, 0.08),
-                0 20px 50px rgba(20, 21, 31, 0.18);
-            object-fit: cover;
-            animation: fadeInUp 0.8s ease;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .profile-image:hover {
-            transform: scale(1.03);
-            box-shadow:
-                0 0 0 8px rgba(124, 140, 255, 0.14),
-                0 20px 50px rgba(20, 21, 31, 0.22);
-        }
-
-        .hero-text {
-            flex: 1;
-        }
-
-        .hero h1 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 3.75rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            background: linear-gradient(135deg, var(--primary), var(--neon-purple));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: fadeInUp 0.8s ease;
-            letter-spacing: -1px;
-        }
-
-        .hero .subtitle {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.4rem;
-            margin-bottom: 1.5rem;
-            color: var(--gray);
-            font-weight: 400;
-            animation: fadeInUp 0.8s ease 0.2s backwards;
-        }
-
-        .hero .tagline {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.2rem;
-            color: var(--primary);
-            font-weight: 500;
-            animation: fadeInUp 0.8s ease 0.4s backwards;
-            min-height: 1.8em;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        /* Typewriter cursor */
-        .tagline-typed::after {
-            content: '|';
-            animation: blink 1s step-end infinite;
-            margin-left: 5px;
-            color: var(--primary);
-        }
-
-        @keyframes blink {
-            0%, 50% { opacity: 1; }
-            51%, 100% { opacity: 0; }
-        }
-
-        .social-links {
-            display: flex;
-            gap: 1.5rem;
-            margin-top: 2.5rem;
-            animation: fadeInUp 0.8s ease 0.6s backwards;
-        }
-
-        .social-link {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            padding: 0.75rem 1.5rem;
-            background: rgba(124, 140, 255, 0.1);
-            border: 2px solid var(--primary);
-            border-radius: 50px;
-            text-decoration: none;
-            color: var(--primary);
-            font-weight: 600;
-            transition: all 0.3s ease;
-            font-size: 0.95rem;
-        }
-
-        .social-link:hover {
-            background: var(--primary);
-            color: var(--dark);
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(124, 140, 255, 0.3);
-        }
-
-        .social-link svg {
-            width: 20px;
-            height: 20px;
-            fill: currentColor;
-        }
-
-        .hero-links {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            margin-top: 2rem;
-            animation: fadeInUp 0.8s ease 0.8s backwards;
-        }
-
-        .btn {
-            padding: 1rem 2.5rem;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 700;
-            transition: all 0.3s ease;
-            display: inline-block;
-            font-size: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--primary), var(--neon-purple));
-            color: var(--dark);
-            box-shadow: 0 10px 30px rgba(124, 140, 255, 0.3);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(124, 140, 255, 0.5);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--primary);
-            border: 2px solid var(--primary);
-        }
-
-        .btn-secondary:hover {
-            background: var(--primary);
-            color: var(--dark);
-            transform: translateY(-3px);
-        }
-
-        /* Scroll indicator */
-        .scroll-indicator {
-            position: absolute;
-            bottom: 2rem;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 10;
-            animation: bounce 2s infinite;
-            cursor: pointer;
-        }
-
-        .scroll-indicator svg {
-            width: 35px;
-            height: 35px;
-            stroke: var(--primary);
-            filter: drop-shadow(0 0 10px var(--primary));
-        }
-
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% {
-                transform: translateX(-50%) translateY(0);
-            }
-            40% {
-                transform: translateX(-50%) translateY(-15px);
-            }
-            60% {
-                transform: translateX(-50%) translateY(-7px);
-            }
-        }
-
-
-        /* Navigation */
-        nav {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(8px);
-            box-shadow: 0 4px 24px rgba(20, 21, 31, 0.06);
-            position: fixed;
-            width: 100%;
-            top: 0;
-            left: 0;
-            z-index: 200;
-            border-bottom: 1px solid rgba(20, 21, 31, 0.08);
-        }
-
-        nav .container {
-            display: flex;
-            justify-content: center;
-            padding: 1rem 2rem; /* slightly larger for visibility */
-        }
-
-        nav ul {
-            list-style: none;
-            display: flex;
-            gap: 2.5rem;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: var(--gray);
-            font-weight: 600;
-            transition: color 0.3s ease;
-            position: relative;
-            font-size: 0.95rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        nav a::after {
-            content: '';
-            position: absolute;
-            bottom: -8px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--primary);
-            transition: width 0.3s ease;
-            box-shadow: 0 0 10px var(--primary);
-        }
-
-        nav a:hover {
-            color: var(--primary);
-        }
-
-        nav a:hover::after {
-            width: 100%;
-        }
-
-        /* Sections */
-        section {
-            padding: 6rem 0;
-            position: relative;
-            /* offset anchor links so fixed navbar doesn't cover headings */
-            scroll-margin-top: 90px;
-        }
-
-        section::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--primary), transparent);
-            opacity: 0.3;
-        }
-
-        section h2 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 3rem;
-            text-align: center;
-            background: linear-gradient(135deg, var(--primary), var(--neon-purple));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            letter-spacing: -0.5px;
-        }
-
-        section h2::after {
-            content: '';
-            display: block;
-            width: 56px;
-            height: 3px;
-            background: linear-gradient(90deg, var(--primary), var(--neon-purple));
-            margin: 1rem auto 0;
-            border-radius: 2px;
-        }
-
-        /* About */
-        .about-content {
-            display: block;
-        }
-
-        .about-text {
-            max-width: 780px;
-            margin: 0 auto 3rem;
-            text-align: center;
-        }
-
-        .about-text h3 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-weight: 600;
-            font-size: 2rem;
-            margin-bottom: 1rem;
-            color: var(--primary);
-        }
-
-        .about-text p {
-            color: var(--gray);
-            margin-bottom: 1.5rem;
-            line-height: 1.8;
-            font-size: 1.05rem;
-            text-align: left;
-        }
-
-        .skills-grid {
-            display: grid;
-            /* compact, full-width grid so no column looks cramped */
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 1.25rem;
-        }
-
-        .skill-category {
-            background: var(--dark-light);
-            padding: 1.75rem; /* slightly larger padding for balance */
-            border-radius: 12px;
-            border: 1px solid rgba(124, 140, 255, 0.2);
-            transition: all 0.3s ease;
-        }
-
-        .skill-category:hover {
-            border-color: var(--primary);
-            box-shadow: 0 0 30px rgba(124, 140, 255, 0.2);
-            transform: translateY(-5px);
-        }
-
-        .skill-category h4 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-weight: 600;
-            font-size: 1.1rem;
-            color: var(--primary);
-            margin-bottom: 1rem;
-            font-weight: 700;
-        }
-
-        .skill-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-        }
-
-        .tag {
-            background: rgba(124, 140, 255, 0.1);
-            padding: 0.55rem 1.05rem;
-            border-radius: 20px;
-            font-size: 0.9rem; /* slightly larger for readability */
-            color: var(--light);
-            border: 1px solid rgba(124, 140, 255, 0.3);
-            display: inline-flex;
-            align-items: center;
-            gap: 0.55rem;
-            transition: all 0.3s ease;
-        }
-
-        .tag::before {
-            content: '';
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--primary);
-            flex-shrink: 0;
-        }
-
-        .tag:hover {
-            background: rgba(124, 140, 255, 0.2);
-            border-color: var(--primary);
-            transform: translateY(-2px);
-        }
-
-        .tag:hover::before {
-            box-shadow: 0 0 8px var(--primary);
-        }
-
-        /* Experience - Compact */
-        .timeline {
-            max-width: 900px;
-            margin: 0 auto;
-            position: relative;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 2px;
-            height: 100%;
-            background: linear-gradient(180deg, var(--primary), var(--neon-purple));
-            box-shadow: 0 0 10px var(--primary);
-        }
-
-        .timeline-item {
-            margin-bottom: 2rem;
-            position: relative;
-        }
-
-        .timeline-item:nth-child(odd) .timeline-content {
-            margin-left: auto;
-            text-align: left;
-        }
-
-        .timeline-content {
-            background: var(--dark-light);
-            padding: 1.5rem;
-            border-radius: 12px;
-            border: 1px solid rgba(124, 140, 255, 0.2);
-            box-shadow: 0 4px 20px rgba(20, 21, 31, 0.06);
-            width: calc(50% - 2rem);
-            position: relative;
-            transition: all 0.3s ease;
-        }
-
-        .timeline-content:hover {
-            transform: translateY(-5px);
-            border-color: var(--primary);
-            box-shadow: 0 8px 30px rgba(124, 140, 255, 0.3);
-        }
-
-        .timeline-dot {
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 20px;
-            height: 20px;
-            background: var(--primary);
-            border: 4px solid var(--dark);
-            border-radius: 50%;
-            box-shadow: 0 0 20px var(--primary);
-            top: 1.5rem;
-        }
-
-        .timeline-content h3 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-weight: 600;
-            font-size: 1.2rem;
-            color: var(--light);
-            margin-bottom: 0.3rem;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .company-logo {
-            width: 35px;
-            height: 35px;
-            object-fit: contain;
-            background: rgba(124, 140, 255, 0.1);
-            padding: 0.25rem;
-            border-radius: 6px;
-            border: 1px solid rgba(124, 140, 255, 0.3);
-        }
-
-        /* University logo used in the Education cards */
-        .university-logo {
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aditya Rao Ghodke | Data Scientist and ML Engineer</title>
+<meta name="description" content="Aditya Rao Ghodke: Data Science and ML Engineer. MS Data Science at Texas A&M. LLM agents, RAG, data engineering and experimentation.">
+<meta name="claude:search" content="Aditya Rao Ghodke portfolio: projects, experience, research">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent:#4f46e5; --accent-2:#6366f1; --accent-soft:#eef0ff; --accent-ink:#ffffff;
+  --bg:#fafafb; --surface:#ffffff; --surface-2:#f4f4f7; --ink:#12131a; --muted:#5d6475; --line:#e6e7ee;
+  --good:#0f9d6b; --good-soft:#e6f6ef;
+  --shadow:0 1px 2px rgba(18,19,26,.04),0 8px 24px rgba(18,19,26,.05);
+  --radius:16px;
+}
+[data-theme="dark"]{
+  --accent:#818cf8; --accent-2:#a5b4fc; --accent-soft:#1d2040; --accent-ink:#0d0e16;
+  --bg:#0d0e14; --surface:#151620; --surface-2:#1b1d29; --ink:#eceef6; --muted:#9aa1b5; --line:#262838;
+  --good:#34d399; --good-soft:#10281f;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.muted{color:var(--muted)}
+h1,h2,h3,h4{line-height:1.2;letter-spacing:-.01em}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em}
+.brand img{width:26px;height:26px;border-radius:7px}
+.links{display:flex;gap:4px;margin-left:auto;align-items:center}
+.links a{padding:8px 12px;border-radius:10px;font-size:.92rem;color:var(--muted);font-weight:500}
+.links a:hover,.links a.on{color:var(--ink);background:var(--surface-2)}
+.icon-btn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:grid;place-items:center;font-size:1rem}
+.icon-btn:hover{border-color:var(--accent)}
+.menu-btn{display:none}
+
+/* hero */
+.hero{padding:72px 0 40px}
+.hero-grid{display:grid;grid-template-columns:200px 1fr;gap:48px;align-items:center}
+.portrait{width:200px;height:200px;border-radius:28px;object-fit:cover;object-position:center top;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--surface-2)}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.kicker::before{content:"";width:22px;height:2px;background:var(--accent);border-radius:2px}
+h1{font-size:clamp(2.4rem,5.5vw,3.9rem);font-weight:800;letter-spacing:-.03em;margin:12px 0 14px}
+.lede{font-size:1.18rem;color:var(--muted);max-width:640px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:34px 0 28px;max-width:720px}
+.stat{padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.stat b{display:block;font-size:1.35rem;letter-spacing:-.02em}
+.stat span{font-size:.86rem;color:var(--muted)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:600;font-size:.95rem;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-family:inherit;color:var(--ink)}
+.btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{background:var(--accent-2)}
+.btn,.card,.row{transition:border-color .15s,transform .15s,box-shadow .15s,background .15s}
+
+/* sections */
+section{padding:72px 0 8px}
+.sec-head{margin-bottom:8px}
+h2{font-size:clamp(1.7rem,3vw,2.2rem);font-weight:800;letter-spacing:-.025em}
+.sec-sub{color:var(--muted);max-width:640px;margin:6px 0 30px;font-size:1.02rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.78rem;padding:3px 10px;border-radius:8px;background:var(--surface-2);color:var(--muted);font-weight:500}
+.more{font-size:.9rem;font-weight:600;color:var(--accent)}
+.more:hover{text-decoration:underline}
+.muted{color:var(--muted)}
+
+/* education */
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;border-top:1px solid var(--line);padding-top:28px}
+.edu-item{display:flex;gap:16px}
+.edu-item img{width:48px;height:48px;border-radius:12px;object-fit:contain;background:#fff;border:1px solid var(--line);padding:5px;flex:none}
+.edu-item h3{font-size:1.08rem}
+.deg{font-weight:500;margin-top:2px}
+.meta{color:var(--muted);font-size:.9rem;margin:2px 0 8px}
+.course{color:var(--muted);font-size:.88rem}
+.course span{color:var(--ink);font-weight:600}
+
+/* experience timeline */
+.tl{position:relative;border-top:1px solid var(--line);padding-top:34px}
+.tl::before{content:"";position:absolute;left:23px;top:50px;bottom:30px;width:2px;background:linear-gradient(var(--accent),var(--line) 30%,var(--line));border-radius:2px}
+.tl-item{position:relative;padding-left:72px;padding-bottom:40px}
+.tl-item:last-child{padding-bottom:0}
+.tl-logo{position:absolute;left:0;top:0;width:48px;height:48px;border-radius:50%;object-fit:contain;background:#fff;border:2px solid var(--bg);box-shadow:0 0 0 1px var(--line);padding:6px}
+.tl-head{display:flex;gap:12px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.tl-head h3{font-size:1.15rem}
+.dates{font-size:.88rem;color:var(--muted);font-weight:500;white-space:nowrap}
+.tl-co{font-weight:600;margin:2px 0 12px}
+.tl-co .muted{font-weight:400}
+.tl ul{padding-left:18px;display:flex;flex-direction:column;gap:7px;font-size:.96rem}
+.tl li::marker{color:var(--accent)}
+.tl li strong{color:var(--accent);font-weight:700}
+.showmore{margin-top:12px;background:none;border:0;color:var(--accent);font-weight:600;font-size:.9rem;cursor:pointer;font-family:inherit;padding:0}
+.showmore:hover{text-decoration:underline}
+
+/* projects */
+.filters{display:flex;gap:6px 22px;flex-wrap:wrap;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.chip{border:0;background:none;color:var(--muted);padding:10px 0;font-size:.95rem;font-weight:600;cursor:pointer;font-family:inherit;border-bottom:2px solid transparent;margin-bottom:-1px}
+.chip em{font-style:normal;font-weight:500;opacity:.7;margin-left:5px}
+.chip:hover{color:var(--ink)}
+.chip.on{color:var(--ink);border-bottom-color:var(--accent)}
+.list{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:1fr 24px;gap:14px;padding:22px 10px;margin:0 -10px;border-bottom:1px solid var(--line);border-radius:12px;align-items:center}
+.row[hidden]{display:none}
+.row:hover{background:var(--surface)}
+.row h3{font-size:1.15rem;margin-bottom:5px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.live{font-size:.74rem;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--good-soft);color:var(--good)}
+.row p{color:var(--muted);font-size:.95rem;margin-bottom:8px;max-width:780px}
+.metric{font-size:.88rem;font-weight:600;color:var(--accent);margin-bottom:10px}
+.row-go{color:var(--muted);font-size:1.2rem;transition:transform .15s,color .15s}
+.row:hover .row-go{color:var(--accent);transform:translateX(3px)}
+.expand{margin-top:22px}
+
+/* skills */
+.sk{border-top:1px solid var(--line)}
+.sk-row{display:grid;grid-template-columns:210px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.sk-row h3{font-size:.98rem;padding-top:3px}
+.sk-row .tag{font-size:.84rem;padding:4px 11px;background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+
+/* research & awards */
+.sub-h{font-size:1.05rem;margin:6px 0 4px;color:var(--ink)}
+.rs{border-top:1px solid var(--line);margin-bottom:44px}
+.rs-row,.aw li{display:grid;grid-template-columns:130px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.when{font-size:.88rem;color:var(--muted);font-weight:500;padding-top:2px}
+.rs-row h3{font-size:1.05rem;margin-bottom:4px}
+.rs-row p{color:var(--muted);font-size:.95rem;margin-bottom:6px}
+.aw{list-style:none;border-top:1px solid var(--line)}
+.aw li{grid-template-columns:130px 1fr auto;align-items:baseline;padding:13px 0}
+.aw strong{font-weight:600}
+
+/* about */
+.about-body{max-width:700px}
+.about p{margin-bottom:14px;font-size:1.05rem}
+.contact{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 12px}
+.contact a{padding:9px 16px;border:1px solid var(--line);border-radius:10px;font-weight:600;font-size:.92rem;background:var(--surface)}
+.contact a:hover{border-color:var(--accent);color:var(--accent)}
+
+footer{border-top:1px solid var(--line);margin-top:72px;padding:36px 0 52px;color:var(--muted);font-size:.92rem}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.foot a{margin-left:18px}
+.foot a:hover{color:var(--accent)}
+
+:root{--dark:var(--bg);--dark-light:var(--surface);--light:var(--ink);--white:var(--ink);--gray:var(--muted);--neon-purple:var(--accent-2);--primary:var(--accent);--primary-dark:var(--accent-2);--surface-alt:var(--surface-2)}
+.university-logo{
             width: 36px;
             height: 36px;
             display: inline-block;
@@ -599,55 +162,16 @@
             border-radius: 6px;
             border: 1px solid rgba(124, 140, 255, 0.12);
             box-shadow: 0 0 10px rgba(124, 140, 255, 0.06);
-            color: var(--primary); /* path uses currentColor */
+            color: var(--primary); 
         }
-
-        .university-logo svg { width: 100%; height: 100%; display: block; }
-
-        .timeline-content h4 {
-            color: var(--primary);
-            font-size: 1rem;
-            margin-bottom: 0.3rem;
-        }
-
-        .timeline-content .date {
-            color: var(--gray);
-            font-size: 0.85rem;
-            margin-bottom: 0.75rem;
-            font-weight: 600;
-        }
-
-        .timeline-content ul {
-            list-style: none;
-            padding-left: 0;
-        }
-
-        .timeline-content li {
-            padding-left: 1.2rem;
-            margin-bottom: 0.4rem;
-            position: relative;
-            color: var(--gray);
-            font-size: 0.9rem;
-            line-height: 1.6;
-        }
-
-        .timeline-content li::before {
-            content: '▹';
-            position: absolute;
-            left: 0;
-            color: var(--primary);
-            font-weight: bold;
-        }
-
-        /* Project Tabs */
-        .project-tabs {
+.university-logo svg{ width: 100%; height: 100%; display: block; }
+.project-tabs{
             display: flex;
             gap: 1rem;
             justify-content: center;
             margin-bottom: 3rem;
         }
-
-        .tab-btn {
+.tab-btn{
             padding: 0.75rem 2rem;
             background: transparent;
             border: 2px solid var(--primary);
@@ -661,34 +185,22 @@
             text-transform: uppercase;
             letter-spacing: 1px;
         }
-
-        .tab-btn.active {
+.tab-btn.active{
             background: var(--primary);
             color: var(--dark);
             box-shadow: 0 0 30px rgba(124, 140, 255, 0.5);
         }
-
-        .tab-btn:hover {
+.tab-btn:hover{
             transform: translateY(-2px);
             box-shadow: 0 4px 20px rgba(124, 140, 255, 0.3);
         }
-
-        .project-category {
+.project-category{
             display: none;
         }
-
-        .project-category.active {
+.project-category.active{
             display: block;
         }
-
-        /* Projects */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2rem;
-        }
-
-        .project-card {
+.project-card{
             background: var(--dark-light);
             border-radius: 12px;
             overflow: hidden;
@@ -696,45 +208,38 @@
             box-shadow: 0 4px 20px rgba(20, 21, 31, 0.06);
             transition: all 0.3s ease;
         }
-
-        .project-card:hover {
+.project-card:hover{
             transform: translateY(-10px);
             border-color: var(--primary);
             box-shadow: 0 12px 40px rgba(124, 140, 255, 0.3);
         }
-
-        .project-header {
+.project-header{
             background: linear-gradient(135deg, rgba(124, 140, 255, 0.2), rgba(159, 122, 234, 0.2));
             padding: 1.5rem;
             color: var(--white);
             border-bottom: 1px solid rgba(124, 140, 255, 0.3);
         }
-
-        .project-header h3 {
+.project-header h3{
             font-family: 'Space Grotesk', sans-serif;
             font-weight: 600;
             font-size: 1.3rem;
             margin-bottom: 0.5rem;
         }
-
-        .project-body {
+.project-body{
             padding: 1.5rem;
         }
-
-        .project-body p {
+.project-body p{
             color: var(--gray);
             margin-bottom: 1rem;
             line-height: 1.7;
         }
-
-        .project-stats {
+.project-stats{
             display: flex;
             gap: 1rem;
             margin-top: 1rem;
             flex-wrap: wrap;
         }
-
-        .stat {
+.stat{
             background: rgba(124, 140, 255, 0.1);
             padding: 0.5rem 1rem;
             border-radius: 20px;
@@ -743,8 +248,7 @@
             color: var(--primary);
             border: 1px solid rgba(124, 140, 255, 0.3);
         }
-
-        .view-details-btn {
+.view-details-btn{
             display: inline-block;
             margin-top: 1rem;
             padding: 0.6rem 1.5rem;
@@ -760,15 +264,12 @@
             text-transform: uppercase;
             letter-spacing: 1px;
         }
-
-        .view-details-btn:hover {
+.view-details-btn:hover{
             background: var(--primary-dark);
             transform: translateY(-2px);
             box-shadow: 0 5px 20px rgba(124, 140, 255, 0.4);
         }
-
-        /* Modal styling updates */
-        .modal {
+.modal{
             display: none;
             position: fixed;
             z-index: 1000;
@@ -779,14 +280,12 @@
             background-color: rgba(0, 0, 0, 0.9);
             animation: fadeIn 0.3s ease;
         }
-
-        .modal.active {
+.modal.active{
             display: flex;
             align-items: center;
             justify-content: center;
         }
-
-        .modal-content {
+.modal-content{
             background: var(--dark-light);
             border: 1px solid rgba(124, 140, 255, 0.3);
             padding: 2.5rem;
@@ -799,33 +298,14 @@
             animation: slideUp 0.3s ease;
             box-shadow: 0 20px 60px rgba(124, 140, 255, 0.3);
         }
-
-        .close-modal {
-            position: absolute;
-            top: 1.5rem;
-            right: 1.5rem;
-            font-size: 2rem;
-            font-weight: bold;
-            color: var(--gray);
-            cursor: pointer;
-            background: none;
-            border: none;
-            transition: color 0.3s ease;
-        }
-
-        .close-modal:hover {
-            color: var(--primary);
-        }
-
-        .modal-header h3 {
+.modal-header h3{
             font-family: 'Space Grotesk', sans-serif;
             font-weight: 600;
             font-size: 1.8rem;
             color: var(--light);
             margin-bottom: 0.5rem;
         }
-
-        .modal-section h4 {
+.modal-section h4{
             font-family: 'Space Grotesk', sans-serif;
             font-weight: 600;
             font-size: 1.1rem;
@@ -833,13 +313,11 @@
             margin-bottom: 0.5rem;
             font-weight: 700;
         }
-
-        .modal-section p, .modal-section ul {
+.modal-section p, .modal-section ul{
             color: var(--gray);
             line-height: 1.8;
         }
-
-        .modal-btn-primary {
+.modal-btn-primary{
             background: var(--primary);
             color: var(--dark);
             padding: 0.75rem 1.5rem;
@@ -851,193 +329,45 @@
             text-transform: uppercase;
             letter-spacing: 1px;
         }
-
-        .modal-btn-primary:hover {
+.modal-btn-primary:hover{
             background: var(--primary-dark);
             transform: translateY(-2px);
             box-shadow: 0 5px 20px rgba(124, 140, 255, 0.4);
         }
-
-        /* Research, Awards, Education, Contact - Dark theme updates */
-        .research-item, .award-card, .education-card, .contact-item {
+.research-item, .award-card, .education-card, .contact-item{
             background: var(--dark-light);
             border: 1px solid rgba(124, 140, 255, 0.2);
             box-shadow: 0 4px 20px rgba(20, 21, 31, 0.06);
             transition: all 0.3s ease;
         }
-
-        .research-item:hover, .award-card:hover, .education-card:hover, .contact-item:hover {
+.research-item:hover, .award-card:hover, .education-card:hover, .contact-item:hover{
             border-color: var(--primary);
             box-shadow: 0 8px 30px rgba(124, 140, 255, 0.3);
         }
-
-        .research-item {
-            padding: 2rem;
-            border-radius: 12px;
-            max-width: 800px;
-            margin: 0 auto 2rem;
-            border-left: 4px solid var(--primary);
-        }
-
-        .research-item h3 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-weight: 600;
-            color: var(--light);
-            font-size: 1.3rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .research-item .conference {
-            color: var(--primary);
-            font-weight: 600;
-            margin-bottom: 1rem;
-        }
-
-        /* Awards Scrolling Ticker */
-        #awards {
-            overflow: hidden;
-        }
-
-        .awards-ticker-wrapper {
-            overflow: hidden;
-            position: relative;
-            width: 100%;
-            padding: 2rem 0;
-        }
-
-        .awards-ticker-wrapper::before,
-        .awards-ticker-wrapper::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            width: 150px;
-            height: 100%;
-            z-index: 2;
-            pointer-events: none;
-        }
-
-        .awards-ticker-wrapper::before {
-            left: 0;
-            background: linear-gradient(to right, var(--dark) 0%, transparent 100%);
-        }
-
-        .awards-ticker-wrapper::after {
-            right: 0;
-            background: linear-gradient(to left, var(--dark) 0%, transparent 100%);
-        }
-
-        .awards-ticker {
-            display: flex;
-            gap: 2rem;
-            animation: scroll-left 30s linear infinite;
-            width: max-content;
-        }
-
-        .awards-ticker:hover {
-            animation-play-state: paused;
-        }
-
-        @keyframes scroll-left {
-            0% {
-                transform: translateX(0);
-            }
-            100% {
-                transform: translateX(-50%);
-            }
-        }
-
-        .award-ticker-item {
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-            background: var(--dark-light);
-            border: 1px solid rgba(124, 140, 255, 0.2);
-            border-radius: 50px;
-            padding: 1.5rem 2.5rem;
-            min-width: 420px;
-            transition: all 0.3s ease;
-            flex-shrink: 0;
-        }
-
-        .award-ticker-item:hover {
-            border-color: var(--primary);
-            box-shadow: 0 0 30px rgba(124, 140, 255, 0.3);
-            transform: translateY(-5px);
-        }
-
-        .award-icon {
-            font-size: 1.75rem;
-            width: 56px;
-            height: 56px;
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            background: rgba(124, 140, 255, 0.1);
-        }
-
-        .award-content h3 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-weight: 600;
-            font-size: 1.1rem;
-            color: var(--light);
-            margin-bottom: 0.3rem;
-        }
-
-        .award-content p {
-            color: var(--gray);
-            font-size: 0.9rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .award-desc {
-            display: block;
-            color: var(--primary);
-            font-size: 0.85rem;
-            font-style: italic;
-            opacity: 0.8;
-        }
-
-        /* Remove old awards grid styles */
-        .awards-grid {
-            display: none;
-        }
-
-        .award-card, .cert-badge {
-            display: none;
-        }
-
-
-        /* Education */
-        .education-grid {
+.education-grid{
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 2rem;
             max-width: 900px;
             margin: 0 auto;
         }
-
-        .education-card {
+.education-card{
             padding: 2rem;
             border-radius: 12px;
         }
-
-        .education-card h3 {
+.education-card h3{
             font-family: 'Space Grotesk', sans-serif;
             font-weight: 600;
             color: var(--primary);
             font-size: 1.4rem;
             margin-bottom: 0.5rem;
         }
-
-        .education-card h4 {
+.education-card h4{
             color: var(--light);
             font-size: 1.1rem;
             margin-bottom: 0.5rem;
         }
-
-        .education-card .gpa {
+.education-card .gpa{
             background: linear-gradient(135deg, var(--primary), var(--neon-purple));
             color: var(--dark);
             padding: 0.5rem 1rem;
@@ -1046,50 +376,7 @@
             font-weight: 700;
             margin-bottom: 1rem;
         }
-
-        /* Contact */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .contact-item {
-            padding: 2rem;
-            border-radius: 12px;
-            text-align: center;
-        }
-
-        .contact-item h3 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-weight: 600;
-            color: var(--primary);
-            margin-bottom: 0.5rem;
-        }
-
-        .contact-item a {
-            color: var(--gray);
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .contact-item a:hover {
-            color: var(--primary);
-        }
-
-        /* Footer */
-        footer {
-            background: var(--dark);
-            border-top: 1px solid rgba(124, 140, 255, 0.2);
-            color: var(--gray);
-            text-align: center;
-            padding: 2rem 0;
-        }
-
-        /* Animations */
-        @keyframes fadeInUp {
+@keyframes fadeInUp{
             from {
                 opacity: 0;
                 transform: translateY(30px);
@@ -1099,13 +386,11 @@
                 transform: translateY(0);
             }
         }
-
-        @keyframes fadeIn {
+@keyframes fadeIn{
             from { opacity: 0; }
             to { opacity: 1; }
         }
-
-        @keyframes slideUp {
+@keyframes slideUp{
             from {
                 opacity: 0;
                 transform: translateY(50px);
@@ -1115,1355 +400,940 @@
                 transform: translateY(0);
             }
         }
-
-        /* Responsive */
-        @media (max-width: 1024px) {
-            .skills-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 3rem;
-            }
-
-            .hero .subtitle {
-                font-size: 1.1rem;
-            }
-
-            .hero .tagline {
-                font-size: 1rem;
-            }
-
-            .hero-profile {
-                flex-direction: column;
-                text-align: center;
-                gap: 2rem;
-            }
-
-            .profile-image {
-                width: 160px;
-                height: 160px;
-            }
-
-            .about-content {
-                grid-template-columns: 1fr;
-            }
-
-            .skills-grid {
-                grid-template-columns: 1fr;
-            }
-
-            /* ensure hero content is pushed below fixed navbar on very small screens */
-            nav {
-                height: 72px; /* fixed navbar height for small screens */
-            }
-
-            nav .container {
-                height: 72px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-            }
-
-            .hero {
-                padding-top: 84px; /* give extra space so profile image isn't overlapped */
-            }
-
-            nav ul {
-                flex-wrap: nowrap;
-                gap: 1.1rem;
-                justify-content: flex-start;
-                overflow-x: auto;
-                width: 100%;
-                padding: 0.25rem 0.25rem 0.5rem;
-                scrollbar-width: none;
-                -webkit-overflow-scrolling: touch;
-            }
-
-            nav ul::-webkit-scrollbar { display: none; }
-
-            nav a {
-                font-size: 0.8rem;
-                white-space: nowrap;
-                letter-spacing: 0.5px;
-            }
-
-            nav .container {
-                padding: 0.6rem 1rem;
-                justify-content: flex-start;
-            }
-
-            .timeline::before {
-                left: 0;
-            }
-
-            .timeline-content {
-                width: calc(100% - 2rem);
-                margin-left: 2rem !important;
-            }
-
-            .timeline-dot {
-                left: 0;
-                transform: translateX(0);
-            }
-
-            section h2 {
-                font-size: 2.2rem;
-            }
-
-            .project-tabs {
+.modal-section{ margin-top: 1.25rem; }
+.modal-footer{ margin-top: 1.75rem; }
+@media (max-width: 768px){.project-tabs{
                 flex-direction: column;
                 align-items: stretch;
-            }
+            }}
 
-            .social-links {
-                flex-direction: column;
-            }
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:2rem}
 
-            /* Responsive adjustments for awards ticker to avoid horizontal overflow */
-            .award-ticker-item {
-                min-width: 260px;
-                padding: 1rem 1.25rem;
-                gap: 1rem;
-            }
-
-            .award-icon { font-size: 1.4rem; width: 44px; height: 44px; }
-            .award-content h3 { font-size: 1rem; }
-            .award-content p { font-size: 0.85rem; }
+.close-modal {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--gray);
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: color 0.3s ease;
         }
-
-        /* Smooth scrolling */
-        html {
-            scroll-behavior: smooth;
-        }
-
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 10px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: var(--dark);
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: var(--primary);
-            border-radius: 5px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--primary-dark);
-        }
-    </style>
-    <!-- Favicon: replace or update files in the project root if you want a different image -->
-    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="images/favicon.svg">
-    <meta name="theme-color" content="#7c8cff">
-</head>
-<body>
-    <a class="skip-link" href="#about">Skip to content</a>
-    <!-- Navigation -->
-    <nav>
-        <div class="container">
-            <ul>
-                <li><a href="#about">About</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#research">Research</a></li>
-                <li><a href="#awards">Awards</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <div class="hero">
-        <!-- Ambient gradient orb -->
-        <div class="gradient-orb orb-1"></div>
-
-        <div class="container hero-content">
-            <div class="hero-profile">
-                <div class="profile-image-container">
-                    <img src="images/website_image.jpg" alt="Aditya Rao Ghodke" class="profile-image" width="320" height="341" decoding="async" fetchpriority="high">
-                </div>
-                <div class="hero-text">
-                    <h1>Aditya Rao Ghodke</h1>
-                    <div class="subtitle">MS Data Science @ Texas A&M University</div>
-                    <div class="tagline tagline-typed" id="typed-tagline"></div>
-                    
-                    <!-- Social Links with Icons -->
-                    <div class="social-links">
-                        <a href="https://github.com/ghodkeadityarao" class="social-link" target="_blank" rel="noopener noreferrer">
-                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                            </svg>
-                            GitHub
-                        </a>
-                        <a href="https://www.linkedin.com/in/ghodkeadityarao" class="social-link" target="_blank" rel="noopener noreferrer">
-                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                            </svg>
-                            LinkedIn
-                        </a>
-                        <a href="mailto:ghodkeaditya0909@gmail.com" class="social-link" aria-label="Email Aditya Rao Ghodke">
-                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-                            </svg>
-                            Contact
-                        </a>
-                    </div>
-
-                    <!-- <div class="hero-links">
-                        <a href="#contact" class="btn btn-primary">Get in Touch</a>
-                        <a href="#projects" class="btn btn-secondary">View Projects</a>
-                    </div> -->
-                </div>
-            </div>
-        </div>
-
-        <!-- Scroll Indicator -->
-        <div class="scroll-indicator" onclick="document.getElementById('about').scrollIntoView({behavior: 'smooth'})">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-            </svg>
-        </div>
-    </div>
-
-    <!-- (Navigation moved to top of page) -->
-
-    <!-- About Section -->
-    <section id="about">
-        <div class="container">
-            <h2>ABOUT ME</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <h3>Building AI Solutions That Matter</h3>
-                    <p>I’m a Data Science graduate student at Texas A&M University, focused on machine learning, deep learning, and large language models. I like turning research-grade ideas into systems that hold up in messy, real-world data, not just notebooks.</p>
-                    <p>My work spans LLMs, NLP, and data engineering, with hands-on experience in Python, SQL, Hugging Face Transformers, LangChain, and cloud tools like AWS. I’ve built a RAG chatbot over the Kubernetes documentation, a text-to-SQL agent with query guardrails, an LLM-powered ETF recommender (Zenvest AI), and LogGPT, an NLP-based system for semantic log analysis and anomaly detection. My undergraduate research on intra-city navigation with Dijkstra’s algorithm was accepted and presented at IEEE ICPEICES 2024.</p>
-                    <p>Professionally, I’ve worked as a Data Scientist Intern at Xometry and held data science roles at Front Page, Scaler, and Publicis Groupe, alongside a Student Assistant position in Texas A&M’s Department of Statistics, building data pipelines, running A/B experiments, and shipping dashboards and automation that teams rely on daily. I enjoy collaborating across teams, digging into messy edge cases, and making systems both reliable and interpretable.</p>
-                </div>
-                <div class="skills-grid">
-                    <div class="skill-category">
-                        <h4>TECHNOLOGIES</h4>
-                        <div class="skill-tags">
-                            <span class="tag">Machine Learning</span>
-                            <span class="tag">Deep Learning</span>
-                            <span class="tag">LLMs</span>
-                            <span class="tag">NLP</span>
-                            <span class="tag">Computer Vision</span>
-                            <span class="tag">Generative AI</span>
-                            <span class="tag">Data Engineering</span>
-                            <span class="tag">Anomaly Detection</span>
-                            <span class="tag">Recommendation Systems</span>
-                            <span class="tag">Time-Series Forecasting</span>
-                        </div>
-                    </div>
-                    <div class="skill-category">
-                        <h4>LLM & AGENTIC SYSTEMS</h4>
-                        <div class="skill-tags">
-                            <span class="tag">LangChain</span>
-                            <span class="tag">RAG</span>
-                            <span class="tag">FAISS (Vector Search)</span>
-                            <span class="tag">Prompt Engineering</span>
-                            <span class="tag">Agentic Workflows</span>
-                        </div>
-                    </div>
-                    <div class="skill-category">
-                        <h4>TOOLS & FRAMEWORKS</h4>
-                        <div class="skill-tags">
-                            <span class="tag">PyTorch</span>
-                            <span class="tag">TensorFlow</span>
-                            <span class="tag">AWS</span>
-                            <span class="tag">Docker</span>
-                            <span class="tag">Kubernetes</span>
-                            <span class="tag">Hugging Face</span>
-                            <span class="tag">Scikit-learn</span>
-                            <span class="tag">Flask</span>
-                            <span class="tag">Streamlit</span>
-                            <span class="tag">Git</span>
-                            <span class="tag">JIRA</span>
-                        </div>
-                    </div>
-                    <div class="skill-category">
-                        <h4>LANGUAGES</h4>
-                        <div class="skill-tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">SQL</span>
-                            <span class="tag">C++</span>
-                            <span class="tag">Java</span>
-                            <span class="tag">JavaScript</span>
-                            <span class="tag">Bash</span>
-                        </div>
-                    </div>
-                    <div class="skill-category">
-                        <h4>DATA ENGINEERING & EXPERIMENTATION</h4>
-                        <div class="skill-tags">
-                            <span class="tag">BigQuery</span>
-                            <span class="tag">PostgreSQL</span>
-                            <span class="tag">MongoDB</span>
-                            <span class="tag">ETL</span>
-                            <span class="tag">DBT</span>
-                            <span class="tag">A/B Testing</span>
-                            <span class="tag">MLflow</span>
-                            <span class="tag">Amplitude</span>
-                            <span class="tag">Mixpanel</span>
-                            <span class="tag">GTM</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Education Section -->
-    <section id="education">
-        <div class="container">
-            <h2>EDUCATION</h2>
-            <div class="education-grid">
-                <div class="education-card">
-                    <h3>
-                        <!-- Placeholder image: replace the src with your Texas A&M logo file path -->
-                        <img src="images/tamu.png" alt="TAMU" class="university-logo">
-                        Texas A&M University
-                    </h3>
-                    <h4>Master of Science in Data Science (Computer Science)</h4>
-                    <div class="dates">Aug 2025 - May 2027 | College Station, Texas</div>
-                    <div class="gpa">GPA: 4.0/4.0</div>
-                    <p style="color: var(--gray); margin-top: 1rem;"><strong>Relevant Coursework:</strong> Information Storage & Retrieval, AI, Reinforcement Learning, Big Data, Directed Studies (LLMs)</p>
-                </div>
-
-                <div class="education-card">
-                    <h3>
-                        <!-- Placeholder image: replace the src with your Bennett University logo file path -->
-                        <img src="images/bu.png" alt="Bennett University logo" class="university-logo">
-                        Bennett University
-                    </h3>
-                    <h4>Bachelor of Technology in Computer Science Engineering</h4>
-                    <div class="dates">Sep 2021 - Jun 2025 | Greater Noida, India</div>
-                    <div class="gpa">CGPA: 3.86/4.0</div>
-                    <p style="color: var(--gray); margin-top: 1rem;"><strong>Relevant Coursework:</strong> Data Structures & Algorithms, OS, Statistics, Databases, Data Modeling, UG Research</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience">
-        <div class="container">
-            <h2>WORK EXPERIENCE</h2>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>
-                            <img src="images/xometry.png" alt="Xometry" class="company-logo" width="36" height="36" loading="lazy" decoding="async">
-                            Xometry
-                        </h3>
-                        <h4>Data Scientist Intern</h4>
-                        <div class="date">Boston, MA/Remote | Jun 2026 - Dec 2026</div>
-                        <ul>
-                            <li>Consolidated 20 dbt models into one unified data model, cutting model count 95% and simplifying pipeline maintenance and analytics dependencies</li>
-                            <li>Developed internal sourcing dashboard (2,000+ lines) as the team's source of truth, engineering staging tables to pre-aggregate data and cutting load time 50%</li>
-                            <li>Delivered AI-driven skill auto-generating Confluence analysis reports from data used by the team as an ongoing reference</li>
-                            <li>Deployed LLM-based pipeline to analyze 250+ partner feedback entries for thematic patterns, replacing manual review</li>
-                            <li>Launched internal job bidding platform for partners, tracking bid activity and engagement across 50+ partners</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>
-                            <img src="images/tamu.png" alt="TAMU" class="company-logo" width="36" height="36" loading="lazy" decoding="async">
-                            Texas A&M University - Department of Statistics
-                        </h3>
-                        <h4>Student Assistant (Data & AI)</h4>
-                        <div class="date">College Station, Texas | Jan 2026 - May 2026</div>
-                        <ul>
-                            <li>Automated Markdown-based content workflows to restructure course materials, reducing preparation time by 50%</li>
-                            <li>Automated end-to-end data pipelines for course data collection and reporting, lifting operational efficiency by 40%</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>
-                            <img src="images/frontpage.jpeg" alt="Front Page" class="company-logo" width="36" height="36" loading="lazy" decoding="async">
-                            Front Page
-                        </h3>
-                        <h4>Data Science Intern</h4>
-                        <div class="date">Bangalore, India | Mar 2025 - Jun 2025</div>
-                        <ul>
-                            <li>Engineered real-time BigQuery behavioral-analytics pipelines processing 1M+ daily events, powering personalization signals for 200K+ active users, lifting engagement 20%</li>
-                            <li>Trained user segmentation/clustering models with MLflow-tracked pipelines, powering targeted recommendations across 8 content verticals, boosting notification open rates 12%</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>
-                            <img src="images/scaler.jpg" alt="Scaler" class="company-logo" width="36" height="36" loading="lazy" decoding="async">
-                            Scaler
-                        </h3>
-                        <h4>Data Science Intern</h4>
-                        <div class="date">Bangalore, India | Jun 2024 - Dec 2024</div>
-                        <ul>
-                            <li>Automated data pipelines using Python, cutting reporting latency by 40%</li>
-                            <li>Conducted A/B experiments, improving conversion rate from 7% to 14%</li>
-                            <li>Built an LLM-based SQL generator using APIs that converted text into queries for 10+ tables</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>
-                            <img src="images/publicis.png" alt="Publicis Groupe" class="company-logo" width="36" height="36" loading="lazy" decoding="async">
-                            Publicis Groupe
-                        </h3>
-                        <h4>Data Science Intern</h4>
-                        <div class="date">Noida, India | Apr 2023 - Jun 2023</div>
-                        <ul>
-                            <li>Trained time-series models achieving 80% accuracy on financial forecasting</li>
-                            <li>Reduced RMSE by 15% through feature engineering for volatility prediction</li>
-                            <li>Analyzed 10 years of financial data for actionable investment insights</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section with Tabs -->
-    <section id="projects">
-        <div class="container">
-            <h2>PROJECTS</h2>
-            
-            <!-- Project Category Tabs -->
-            <div class="project-tabs" role="tablist" aria-label="Project categories">
-                <button class="tab-btn active" role="tab" aria-selected="true" onclick="showProjects('research', this)">RESEARCH PROJECTS</button>
-                <button class="tab-btn" role="tab" aria-selected="false" onclick="showProjects('personal', this)">PERSONAL PROJECTS</button>
-            </div>
-
-            <!-- Research Projects -->
-            <div id="research-projects" class="project-category active">
-                <div class="projects-grid">
-                    <div class="project-card">
-                        <div class="project-header">
-                            <h3>Sleep Stage Classification of EEG Signals</h3>
-                        </div>
-                        <div class="project-body">
-                            <p>ML/DL-based classification of EEG signals into 5 sleep stages plus movement and unscored epochs (7 labels) using 30 s segments from 23.6 hours of recordings.</p>
-                            <div class="project-stats">
-                                <span class="stat">93.6% Accuracy</span>
-                                <span class="stat">7 Labels</span>
-                            </div>
-                            <button class="view-details-btn" onclick="showModal('sleep')">View Details</button>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-header">
-                            <h3>Object Detection in Dark Images</h3>
-                        </div>
-                        <div class="project-body">
-                            <p>Enhanced low-light object detection using YOLOv8n with MiRNet on 7000+ dark images.</p>
-                            <div class="project-stats">
-                                <span class="stat">mAP50: 0.702</span>
-                                <span class="stat">7000+ Images</span>
-                            </div>
-                            <button class="view-details-btn" onclick="showModal('object-detection')">View Details</button>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-header">
-                            <h3>Optimizing Navigation - Dijkstra’s Algorithm</h3>
-                        </div>
-                        <div class="project-body">
-                            <p>Data‑driven intra‑city navigation optimization using Dijkstra’s shortest‑path algorithm on urban mobility datasets for efficient route planning.</p>
-                            <div class="project-stats">
-                                <span class="stat">200+ cities</span>
-                                <span class="stat">Urban Network</span>
-                            </div>
-                            <button class="view-details-btn" onclick="showModal('dijkstra')">View Details</button>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-header">
-                            <h3>Unsupervised Clustering for Satellite Land Cover Mapping</h3>
-                        </div>
-                        <div class="project-body">
-                            <p>Applied unsupervised clustering algorithms to multispectral satellite imagery of Lucknow to classify land cover into barren land, urban area, vegetation, and water.</p>
-                            <div class="project-stats">
-                                <span class="stat">5 Clustering Algorithms</span>
-                                <span class="stat">4 Land Cover Classes</span>
-                            </div>
-                            <button class="view-details-btn" onclick="showModal('landcover')">View Details</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Personal Projects -->
-            <div id="personal-projects" class="project-category">
-                <div class="projects-grid">
-                    <div class="project-card">
-                        <div class="project-header">
-                            <h3>Zenvest AI: LLM-Powered ETF Recommender</h3>
-                        </div>
-                        <div class="project-body">
-                            <p>Turns a plain-English investment goal into five explained ETF picks from 2,264 funds: an LLM reads the goal, XGBoost ranks the funds and SHAP explains the ranking.</p>
-                            <div class="project-stats">
-                                <span class="stat">Top 5 within stated limits: 100%</span>
-                                <span class="stat">2,264 ETFs</span>
-                            </div>
-                            <button class="view-details-btn" onclick="showModal('zenvest')">View Details</button>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-header">
-                            <h3>Data Question Agent: Text-to-SQL with Guardrails</h3>
-                        </div>
-                        <div class="project-body">
-                            <p>Ask a database questions in plain English. Gemini writes the SQL, which runs read-only behind three guardrail layers, and you see the query and the rows.</p>
-                            <div class="project-stats">
-                                <span class="stat">38/40 questions correct</span>
-                                <span class="stat">25/25 attacks blocked</span>
-                            </div>
-                            <button class="view-details-btn" onclick="showModal('dataagent')">View Details</button>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-header">
-                            <h3>Kubernetes Docs Chatbot (RAG)</h3>
-                        </div>
-                        <div class="project-body">
-                            <p>Answers Kubernetes questions from 1,122 pages of the official documentation with citations, combining keyword and meaning-based search.</p>
-                            <div class="project-stats">
-                                <span class="stat">1,122 doc pages</span>
-                                <span class="stat">Right page in top 5: 92%</span>
-                            </div>
-                            <button class="view-details-btn" onclick="showModal('k8s-chatbot')">View Details</button>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-header">
-                            <h3>LogGPT: IT Log Analyzer</h3>
-                        </div>
-                        <div class="project-body">
-                            <p>NLP-based log analyzer using BERTOps for semantic log interpretation and real-time anomaly detection across IT systems.</p>
-                            <div class="project-stats">
-                                <span class="stat">100+ Logs</span>
-                                <span class="stat">BERTOps NLP Model</span>
-                            </div>
-                            <button class="view-details-btn" onclick="showModal('loggpt')">View Details</button>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-header">
-                            <h3>Conversational AI Chatbot</h3>
-                        </div>
-                        <div class="project-body">
-                            <p>Flask chat app that streams Gemini replies and answers simple questions (time, date, names) instantly without calling the model.</p>
-                            <div class="project-stats">
-                                <span class="stat">104/105 messages handled</span>
-                                <span class="stat">Streaming replies</span>
-                            </div>
-                            <button class="view-details-btn" onclick="showModal('personal3')">View Details</button>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-header">
-                            <h3>ResuMate: The Effortless Resume Analysis Tool</h3>
-                        </div>
-                        <div class="project-body">
-                            <p>Scores a resume out of 100 from 18 checks, shows the exact lines behind each lost point, matches it to a job post and suggests roles. Rules and classic text statistics, no LLM.</p>
-                            <div class="project-stats">
-                                <span class="stat">18 checks, score out of 100</span>
-                                <span class="stat">83.6% role accuracy (unseen resumes)</span>
-                            </div>
-                            <button class="view-details-btn" onclick="showModal('personal4')">View Details</button>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-header">
-                            <h3>Chat With Documents</h3>
-                        </div>
-                        <div class="project-body">
-                            <p>Upload files in almost any format, including scanned PDFs and images, and ask questions. Every answer cites its page, slide or section.</p>
-                            <div class="project-stats">
-                                <span class="stat">Right passage first: 90.5%</span>
-                                <span class="stat">Hybrid search + re-rank</span>
-                            </div>
-                            <button class="view-details-btn" onclick="showModal('personal5')">View Details</button>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-header">
-                            <h3>Blackjack Win Probability Calculator</h3>
-                        </div>
-                        <div class="project-body">
-                            <p>Computed a player's win probability at each stage of a blackjack hand, modeling how the dealer's up‑card and hit/stand decisions shift the odds.</p>
-                            <div class="project-stats">
-                                <span class="stat">Hit vs. Stand</span>
-                                <span class="stat">Deck-Aware Odds</span>
-                            </div>
-                            <button class="view-details-btn" onclick="showModal('blackjack')">View Details</button>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-header">
-                            <h3>Stock Price Forecasting with Time Series Models</h3>
-                        </div>
-                        <div class="project-body">
-                            <p>Forecasted stock price movement and volatility from historical data using ARIMA, SARIMA, and GARCH models.</p>
-                            <div class="project-stats">
-                                <span class="stat">ARIMA / SARIMA / GARCH</span>
-                                <span class="stat">Volatility Modeling</span>
-                            </div>
-                            <button class="view-details-btn" onclick="showModal('stocks')">View Details</button>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Modals -->
-    <div id="modal-sleep" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-sleep">
-        <div class="modal-content">
-            <button class="close-modal" aria-label="Close" onclick="closeModal('sleep')">&times;</button>
-            <div class="modal-header">
-                <h3 id="modal-title-sleep">Sleep Stages Classification of EEG Signals</h3>
-            </div>
-            <div class="modal-section">
-                <h4>Objective</h4>
-                <p>To develop an automated system that accurately classifies EEG signals into different sleep stages using machine learning and deep learning models.</p>
-            </div>
-            <div class="modal-section">
-                <h4>Approach</h4>
-                <ul>
-                    <li>Used the Sleep-EDF dataset containing EEG recordings totaling 23.6 hours.</li>
-                    <li>Segmented EEG signals into 30-second epochs for analysis.</li>
-                    <li>Extracted time-frequency features using Pseudo Wigner-Ville Distribution.</li>
-                    <li>Converted feature matrices into images for input to ML/DL classifiers.</li>
-                    <li>Tested multiple classifiers including Logistic Regression, KNN, Decision Trees, Random Forest, and MLP.</li>
-                </ul>
-            </div>
-            <div class="modal-section">
-                <h4>Results</h4>
-                <p>MLP model achieved highest performance with 93.6% accuracy on a random 80/20 split, over 5 sleep stages plus movement and unscored epochs (7 labels).</p>
-            </div>
-            <div class="modal-footer">
-                <a href="https://github.com/ghodkeadityarao/Sleep-Stage-Classification-of-EEG-Signals" target="_blank" rel="noopener noreferrer" class="modal-btn-primary">View on GitHub</a>
-            </div>
-        </div>
-    </div>
-
-    <div id="modal-object-detection" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-object-detection">
-        <div class="modal-content">
-            <button class="close-modal" aria-label="Close" onclick="closeModal('object-detection')">&times;</button>
-            <div class="modal-header">
-                <h3 id="modal-title-object-detection">Object Detection in Dark Images</h3>
-            </div>
-            <div class="modal-section">
-                <h4>Objective</h4>
-                <p>To improve object detection accuracy in dark and low‑visibility environments by combining advanced image enhancement with a modern deep learning detector.</p>
-            </div>
-            <div class="modal-section">
-                <h4>Approach</h4>
-                <ul>
-                    <li>Use the ExDark dataset containing 7,363 low‑light images with annotations for 12 object classes.</li>
-                    <li>Enhance image quality using MIRNet to improve visibility and reduce noise prior to detection.</li>
-                    <li>Train and evaluate YOLO v8n on the enhanced dataset with normalized annotations.</li>
-                    <li>Preprocess images (resize, RGB conversion, normalization) and fine‑tune the model with GPU acceleration.</li>
-                </ul>
-            </div>
-            <div class="modal-section">
-                <h4>Results</h4>
-                <ul>
-                    <li>Achieved 70.2% mAP50, demonstrating improved detection in dark imagery.</li>
-                    <li>Best‑performing class (“Bus”) reached 90.4% mAP50 in evaluations.</li>
-                </ul>
-            </div>
-            <div class="modal-footer">
-                <a href="https://github.com/ghodkeadityarao/Object-Detection-in-Dark-Images" target="_blank" rel="noopener noreferrer" class="modal-btn-primary">View on GitHub</a>
-            </div>
-        </div>
-    </div>
-
-    <div id="modal-dijkstra" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-dijkstra">
-        <div class="modal-content">
-            <button class="close-modal" aria-label="Close" onclick="closeModal('dijkstra')">&times;</button>
-            <div class="modal-header">
-                <h3 id="modal-title-dijkstra">Optimizing Intra‑City Navigation using Dijkstra’s Algorithm</h3>
-            </div>
-            <div class="modal-section">
-                <h4>Objective</h4>
-                <p>To implement and evaluate Dijkstra’s Algorithm for finding the most efficient routes across a city’s road network, aiming to improve intra‑city navigation and support urban mobility planning.</p>
-            </div>
-            <div class="modal-section">
-                <h4>Approach</h4>
-                <ul>
-                    <li>Leverage Dijkstra’s shortest path algorithm to compute optimal navigation paths in a weighted urban graph.</li>
-                    <li>Curate and use urban mobility and transit datasets representing city network nodes and connections.</li>
-                    <li>Build simulations and visualizations to demonstrate route efficiency and compare navigation outcomes.</li>
-                    <li>Provide a Flask‑based interface allowing users to input start and end points for route retrieval.</li>
-                </ul>
-            </div>
-            <div class="modal-section">
-                <h4>Results</h4>
-                <ul>
-                    <li>Successfully implemented Dijkstra’s algorithm to compute efficient routes across a city’s road network.</li>
-                    <li>Demonstrated significant improvements in route efficiency compared to naive pathfinding methods.</li>
-                </ul>
-            </div>
-            <div class="modal-footer">
-                <a href="https://github.com/ghodkeadityarao/CityRouteX-Optimizing-Intra-City-Navigation-using-Dijkstra-s-Algorithm" target="_blank" rel="noopener noreferrer" class="modal-btn-primary">View on GitHub</a>
-            </div>
-        </div>
-    </div>
-
-    <div id="modal-landcover" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-landcover">
-        <div class="modal-content">
-            <button class="close-modal" aria-label="Close" onclick="closeModal('landcover')">&times;</button>
-            <div class="modal-header">
-                <h3 id="modal-title-landcover">Unsupervised Clustering for Satellite Land Cover Mapping</h3>
-            </div>
-            <div class="modal-section">
-                <h4>Objective</h4>
-                <p>To classify land cover in multispectral satellite imagery of Lucknow, India into barren land, urban area, vegetation, and water using unsupervised clustering, without relying on labeled training data.</p>
-            </div>
-            <div class="modal-section">
-                <h4>Approach</h4>
-                <ul>
-                    <li>Collected multispectral satellite imagery of Lucknow and extracted spectral bands 2, 3, and 4, corresponding to key wavelengths for surface-feature analysis.</li>
-                    <li>Read each band with the rasterio library and stacked them into a single multi-band raster array.</li>
-                    <li>Reshaped the stacked array into a tabular (pixel × band) format suitable for clustering algorithms.</li>
-                    <li>Implemented and compared five clustering algorithms: K-Means, Fuzzy C-Means, DBSCAN, Mini-Batch K-Means, and Bisecting K-Means.</li>
-                </ul>
-            </div>
-            <div class="modal-section">
-                <h4>Results</h4>
-                <ul>
-                    <li>K-Means identified four land cover classes: Urban Area (21.5%), Vegetation (21.0%), Barren Land (20.7%), and Water (10.2%), with the remainder attributable to no-data gaps from the satellite's tilted scan path.</li>
-                    <li>Fuzzy C-Means produced a comparable breakdown: Vegetation (25.7%), Water (20.0%), Urban Area (19.7%), and Barren Land (13.0%).</li>
-                    <li>On the full image, the unsupervised approach outperformed a supervised baseline run on cropped subsets; DBSCAN proved infeasible on the full image due to memory constraints.</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-
-    <!-- Personal Projects Modals -->
-
-    <div id="modal-k8s-chatbot" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-k8s-chatbot">
-        <div class="modal-content">
-            <button class="close-modal" aria-label="Close" onclick="closeModal('k8s-chatbot')">&times;</button>
-            <div class="modal-header">
-                <h3 id="modal-title-k8s-chatbot">Kubernetes Docs Chatbot (RAG)</h3>
-            </div>
-            <div class="modal-section">
-                <h4>Objective</h4>
-                <p>To answer Kubernetes questions from the official documentation, with links to the pages used, instead of relying on a general model's memory.</p>
-            </div>
-            <div class="modal-section">
-                <h4>Approach</h4>
-                <ul>
-                    <li>Read the open-source Kubernetes docs: 1,122 pages (14,469 passages), including the example manifests.</li>
-                    <li>Hybrid search: BM25 keyword search and local embeddings combined with reciprocal rank fusion, with an optional re-ranker.</li>
-                    <li>Gemini writes the answer from the retrieved passages and cites the pages; a relevance floor refuses off-topic questions.</li>
-                    <li>Streamlit app. Also includes LoRA fine-tuning scripts for phi-2 on question-answer pairs built from the docs (written and tested on small inputs, not run on a GPU, so no improvement is claimed).</li>
-                </ul>
-            </div>
-            <div class="modal-section">
-                <h4>Results</h4>
-                <ul>
-                    <li>Measured retrieval on 78 test questions: the right page was in the top 5 for 92.3% of them (95% interval 85.9 to 97.4), against 0 of 78 for the original app's scraped pages.</li>
-                    <li>Answer correctness was not measured, the test questions were written by me, and the differences between hybrid search, embeddings alone and re-ranking are within noise at this sample size.</li>
-                </ul>
-            </div>
-            <div class="modal-footer">
-                <a href="https://github.com/ghodkeadityarao/Kubernetes-Specific-Chatbot" target="_blank" rel="noopener noreferrer" class="modal-btn-primary" style="margin-right: 0.75rem;">View on GitHub</a>
-                <a href="https://kubernetes-chatbot.streamlit.app/" target="_blank" rel="noopener noreferrer" class="modal-btn-primary">Live App</a>
-            </div>
-        </div>
-    </div>
-
-    <div id="modal-loggpt" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-loggpt">
-        <div class="modal-content">
-            <button class="close-modal" aria-label="Close" onclick="closeModal('loggpt')">&times;</button>
-            <div class="modal-header">
-                <h3 id="modal-title-loggpt">LogGPT: IT Log Analyzer</h3>
-            </div>
-            <div class="modal-section">
-                <h4>Objective</h4>
-                <p>To build a centralized IT log analyzer that interprets system logs semantically and detects anomalies to improve monitoring and operational efficiency.</p>
-            </div>
-            <div class="modal-section">
-                <h4>Approach</h4>
-                <ul>
-                    <li>Developed an NLP-powered log analyzer using BERTOps to extract semantic meaning from raw logs.</li>
-                    <li>Implemented a centralized system aggregating 100+ logs from multiple system locations.</li>
-                    <li>Designed anomaly detection pipelines to flag irregular patterns in real-time.</li>
-                </ul>
-            </div>
-            <div class="modal-section">
-                <h4>Results</h4>
-                <p>Leveraged BERTOps NLP to interpret logs semantically, increasing the accuracy of anomaly identification.</p>
-            </div>
-            <div class="modal-footer">
-                <a href="https://github.com/ghodkeadityarao/SIH-LogGPT" target="_blank" rel="noopener noreferrer" class="modal-btn-primary">View on GitHub</a>
-            </div>
-        </div>
-    </div>
-
-    <div id="modal-personal3" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-personal3">
-        <div class="modal-content">
-            <button class="close-modal" aria-label="Close" onclick="closeModal('personal3')">&times;</button>
-            <div class="modal-header">
-                <h3 id="modal-title-personal3">Conversational AI Chatbot</h3>
-            </div>
-            <div class="modal-section">
-                <h4>Objective</h4>
-                <p>To create an interactive web chatbot that answers quickly and reliably, using the language model only where it is needed.</p>
-            </div>
-            <div class="modal-section">
-                <h4>Approach</h4>
-                <ul>
-                    <li>Flask app with a streaming chat page: the reply appears word by word, with safe Markdown, a typing indicator and a "Continue" button when an answer is cut off.</li>
-                    <li>Google Gemini through the current SDK, with a fallback to other model names if one is unavailable, and plain-language errors.</li>
-                    <li>Quick answers without the model: time and date in the visitor's own time zone, an honest "no live weather data" reply, and remembering a name from "My name is ...". Questions that merely mention these words go to the model.</li>
-                    <li>A private session per visitor, a per-address rate limit and a daily budget to protect the API key.</li>
-                </ul>
-            </div>
-            <div class="modal-section">
-                <h4>Results</h4>
-                <ul>
-                    <li>On 105 hand-written messages the new rules handled 104 correctly, against 46 for the original rules; "What time did the Roman Empire fall?" used to return the server clock.</li>
-                    <li>These numbers are in-sample: the messages were written alongside the rules, so 99% is an upper bound, not a rate for real traffic.</li>
-                    <li>108 tests cover the quick answers, sessions and limits, the Gemini wrapper (with a fake client) and the app.</li>
-                </ul>
-            </div>
-            <div class="modal-footer">
-                <a href="https://github.com/ghodkeadityarao/Conversational-AI-Chatbot" target="_blank" rel="noopener noreferrer" class="modal-btn-primary">View on GitHub</a>
-            </div>
-        </div>
-    </div>
-
-    <div id="modal-personal4" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-personal4">
-        <div class="modal-content">
-            <button class="close-modal" aria-label="Close" onclick="closeModal('personal4')">&times;</button>
-            <div class="modal-header">
-                <h3 id="modal-title-personal4">ResuMate: The Effortless Resume Analysis Tool</h3>
-            </div>
-            <div class="modal-section">
-                <h4>Objective</h4>
-                <p>To give job seekers specific, explainable feedback on their resume and how well it fits a target role.</p>
-            </div>
-            <div class="modal-section">
-                <h4>Approach</h4>
-                <ul>
-                    <li>Flask web app that reads PDF, Word and plain-text resumes in memory, with nothing stored.</li>
-                    <li>18 checks in four categories (impact, brevity, style, sections). Each returns its points, the lines it flagged and a fix tip, shown as highlights on the resume.</li>
-                    <li>Job-post match: TF-IDF weights pick the post's key skills and keywords and show which the resume covers and which it lacks.</li>
-                    <li>Role suggestions from 25 roles with a confidence and a "not sure" answer, using TF-IDF and logistic regression trained on the unique resumes of a public dataset.</li>
-                </ul>
-            </div>
-            <div class="modal-section">
-                <h4>Results</h4>
-                <ul>
-                    <li>On unseen resumes (3-fold cross-validation, repeated 5 times) the role model reached 83.6% accuracy, and the right role was in its top three 95.1% of the time.</li>
-                    <li>The score is built from common resume rules of thumb and has not been validated against hiring decisions. The role model learned from only 166 unique, mostly technical resumes.</li>
-                </ul>
-            </div>
-            <div class="modal-footer">
-                <a href="https://github.com/ghodkeadityarao/ResuMate-The-Effortless-Resume-Analysis-Tool" target="_blank" rel="noopener noreferrer" class="modal-btn-primary">View on GitHub</a>
-            </div>
-        </div>
-    </div>
-
-    <div id="modal-personal5" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-personal5">
-        <div class="modal-content">
-            <button class="close-modal" aria-label="Close" onclick="closeModal('personal5')">&times;</button>
-            <div class="modal-header">
-                <h3 id="modal-title-personal5">Chat With Documents</h3>
-            </div>
-            <div class="modal-section">
-                <h4>Objective</h4>
-                <p>To build a conversational interface that lets users upload many kinds of documents and get answers written only from them, with sources.</p>
-            </div>
-            <div class="modal-section">
-                <h4>Approach</h4>
-                <ul>
-                    <li>Reads PDF (including scanned pages through local text recognition), Word, PowerPoint, Excel and CSV, HTML, images, text and ZIP archives, recognising formats by content as well as by name.</li>
-                    <li>Splits files into passages of about 1,000 characters, then searches two ways at once: local embeddings and BM25 keywords, merged, with a cross-encoder re-scoring the best 30.</li>
-                    <li>Passes the top passages to a language model (OpenAI, Groq, Gemini, OpenRouter or a local Ollama server) with instructions to cite them and to say when the answer is not there. Without a key it still shows the best-matching passages.</li>
-                    <li>Streamlit app that lists the passages behind each answer, with the cited ones marked.</li>
-                </ul>
-            </div>
-            <div class="modal-section">
-                <h4>Results</h4>
-                <ul>
-                    <li>On 2,000 test questions over Wikipedia articles (SQuAD), the right passage came first 90.5% of the time, against 73.6% for the original version, and was in the top 4 for 97.8%, with 95% bootstrap intervals reported.</li>
-                    <li>SQuAD is Wikipedia text, not users' own files, so results on other documents may differ.</li>
-                </ul>
-            </div>
-            <div class="modal-footer">
-                <a href="https://github.com/ghodkeadityarao/Chat-With-Documents" target="_blank" rel="noopener noreferrer" class="modal-btn-primary" style="margin-right: 0.75rem;">View on GitHub</a>
-                <a href="https://ask-any-document.streamlit.app/" target="_blank" rel="noopener noreferrer" class="modal-btn-primary">Live App</a>
-            </div>
-        </div>
-    </div>
-
-    <div id="modal-zenvest" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-zenvest">
-        <div class="modal-content">
-            <button class="close-modal" aria-label="Close" onclick="closeModal('zenvest')">&times;</button>
-            <div class="modal-header">
-                <h3 id="modal-title-zenvest">Zenvest AI: LLM-Powered ETF Recommender</h3>
-            </div>
-            <div class="modal-section">
-                <h4>Objective</h4>
-                <p>To recommend ETFs from plain-language investment goals (rather than filters and tickers) while keeping every recommendation explainable instead of a black-box ranking.</p>
-            </div>
-            <div class="modal-section">
-                <h4>Approach</h4>
-                <ul>
-                    <li>A language model (Groq or Gemini) turns the goal into a structured profile: risk level, horizon, fee limit, sectors, regions, fund size and currency. Its output is validated, so an unknown or out-of-range value falls back to a safe default.</li>
-                    <li>Funds that meet every limit the user stated rank first. Within that group an XGBoost ranker, trained on 80 varied profiles over 2,264 ETFs with 129 features, orders them.</li>
-                    <li>SHAP shows the main factors behind each fund's position, and a chat panel answers finance questions with the recommended funds as context.</li>
-                    <li>Flask web app with a per-address rate limit, a daily budget, a "not financial advice" notice and the data date shown on the page.</li>
-                    <li>Tested a collaborative-filtering prior built on simulated investors: every positive weight lowered personalisation and nothing improved, so it is switched off.</li>
-                </ul>
-            </div>
-            <div class="modal-section">
-                <h4>Results</h4>
-                <ul>
-                    <li>On 150 held-out test profiles, 100% of the top five funds met the user's stated limits, against 75% for the original design, and the risk level ordered the results correctly in 21 of 24 test groups, against 0 before.</li>
-                    <li>The language model read all 42 labelled test goals correctly (a small, plain set written by me).</li>
-                    <li>The fund data is a March 2023 snapshot, so the page says so. Funds with missing numbers rank last, so every figure shown comes from the data.</li>
-                </ul>
-            </div>
-            <div class="modal-footer">
-                <a href="https://github.com/ghodkeadityarao/Zenvest-AI" target="_blank" rel="noopener noreferrer" class="modal-btn-primary" style="margin-right: 0.75rem;">View on GitHub</a>
-                <a href="https://zenvest-ai.onrender.com/" target="_blank" rel="noopener noreferrer" class="modal-btn-primary">Live Demo</a>
-            </div>
-        </div>
-    </div>
-
-    <div id="modal-dataagent" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-dataagent">
-        <div class="modal-content">
-            <button class="close-modal" aria-label="Close" onclick="closeModal('dataagent')">&times;</button>
-            <div class="modal-header">
-                <h3 id="modal-title-dataagent">Data Question Agent: Text-to-SQL with Guardrails</h3>
-            </div>
-            <div class="modal-section">
-                <h4>Objective</h4>
-                <p>To let people ask a database questions in plain language while making sure a model-written query cannot change or leak data.</p>
-            </div>
-            <div class="modal-section">
-                <h4>Approach</h4>
-                <ul>
-                    <li>FastAPI service with a bounded loop: the model writes a query, sees the rows or the error, and may fix it, in at most 4 steps. An answer is only accepted after a query has run.</li>
-                    <li>Three layers around the SQL: a static check (one SELECT only), a read-only connection with an authorizer that hides a private email column and blocks file and extension functions, and limits of 50 rows and 2 seconds.</li>
-                    <li>Input checks refuse prompt-injection phrasing before the model is called, and answers containing keys or email addresses are withheld.</li>
-                    <li>Chat page that shows the answer, the SQL and the rows, plus a rate limit, a daily budget and a Docker image deployed on Render.</li>
-                </ul>
-            </div>
-            <div class="modal-section">
-                <h4>Results</h4>
-                <ul>
-                    <li>Gemini returned the correct rows for 38 of 40 test questions in one run (95%). The two misses were ambiguous: it left cancelled orders out of "sold".</li>
-                    <li>All 25 dangerous queries (drops, deletes, hidden writes, private-column reads, endless queries) were stopped, while a plain database connection ran 19 of the 23 that could be tried.</li>
-                    <li>Honest limits: the questions were written by me, paraphrased injections slip past the input check (0 of 3), and only the SQL layers stop them.</li>
-                </ul>
-            </div>
-            <div class="modal-footer">
-                <a href="https://github.com/ghodkeadityarao/Data-Question-Agent" target="_blank" rel="noopener noreferrer" class="modal-btn-primary" style="margin-right: 0.75rem;">View on GitHub</a>
-                <a href="https://data-question-agent.onrender.com/" target="_blank" rel="noopener noreferrer" class="modal-btn-primary">Live Demo</a>
-            </div>
-        </div>
-    </div>
-
-    <div id="modal-blackjack" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-blackjack">
-        <div class="modal-content">
-            <button class="close-modal" aria-label="Close" onclick="closeModal('blackjack')">&times;</button>
-            <div class="modal-header">
-                <h3 id="modal-title-blackjack">Blackjack Win Probability Calculator</h3>
-            </div>
-            <div class="modal-section">
-                <h4>Objective</h4>
-                <p>To calculate a player's probability of winning at each stage of a blackjack hand, accounting for the dealer's visible card and the player's hit/stand decision.</p>
-            </div>
-            <div class="modal-section">
-                <h4>Approach</h4>
-                <ul>
-                    <li>Modeled win probability at two decision points: right after the deal, based on the player's hand versus the dealer's up‑card, and again after a hit/stand choice.</li>
-                    <li>Accounted for remaining deck composition so probabilities reflect the cards still in play rather than a fixed static table.</li>
-                    <li>Compared outcomes across both available actions to show how hitting versus standing shifts the odds.</li>
-                </ul>
-            </div>
-            <div class="modal-section">
-                <h4>Results</h4>
-                <ul>
-                    <li>Produced probability estimates for both the pre‑decision and post‑decision stages of a hand.</li>
-                    <li>Showed how the number of decks in play and the specific table rules materially change the calculated odds.</li>
-                </ul>
-            </div>
-            <div class="modal-footer">
-                <a href="https://github.com/ghodkeadityarao/Blackjack-Win-Probability" target="_blank" rel="noopener noreferrer" class="modal-btn-primary">View on GitHub</a>
-            </div>
-        </div>
-    </div>
-
-    <div id="modal-stocks" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-stocks">
-        <div class="modal-content">
-            <button class="close-modal" aria-label="Close" onclick="closeModal('stocks')">&times;</button>
-            <div class="modal-header">
-                <h3 id="modal-title-stocks">Stock Price Forecasting with Time Series Models</h3>
-            </div>
-            <div class="modal-section">
-                <h4>Objective</h4>
-                <p>To forecast stock price movement from historical data and model the volatility clustering typical of financial time series.</p>
-            </div>
-            <div class="modal-section">
-                <h4>Approach</h4>
-                <ul>
-                    <li>Implemented ARIMA to capture linear, non‑seasonal patterns in historical price data.</li>
-                    <li>Extended to SARIMA to account for seasonal patterns in the price series.</li>
-                    <li>Applied GARCH to model volatility clustering directly rather than price levels, capturing periods of higher and lower market volatility.</li>
-                    <li>Built each model in its own notebook (ARIMA, SARIMA, GARCH) for direct, side‑by‑side comparison.</li>
-                </ul>
-            </div>
-            <div class="modal-section">
-                <h4>Results</h4>
-                <ul>
-                    <li>Produced comparative forecasts across all three models, each capturing a different aspect of price behavior: trend, seasonality, and volatility.</li>
-                    <li>Framed the models as inputs to broader analysis rather than standalone trading signals, since no single model can guarantee accurate predictions.</li>
-                </ul>
-            </div>
-            <div class="modal-footer">
-                <a href="https://github.com/ghodkeadityarao/Stocks-Prediction-Using-Time-Series-Model" target="_blank" rel="noopener noreferrer" class="modal-btn-primary">View on GitHub</a>
-            </div>
-        </div>
-    </div>
-
-    <!-- Research Section -->
-    <section id="research">
-        <div class="container">
-            <h2>RESEARCH PUBLICATIONS</h2>
-            <div class="research-item">
-                <h3>Data-Driven Intra-City Navigation: Exploring Shortest and Fastest Routes via Dijkstra's Algorithm</h3>
-                <div class="conference">IEEE ICPEICES 2024 - Accepted & Presented</div>
-                <p style="color: var(--gray); line-height: 1.7;">Developed and implemented a data-driven approach to optimize intra-city navigation using Dijkstra's algorithm.</p>
-            </div>
-        </div>
-    </section>
-
-     <!-- Awards & Certifications Section -->
-    <section id="awards">
-        <div class="container">
-            <h2>AWARDS & ACHIEVEMENTS</h2>
-        </div>
-        
-        <!-- Scrolling Awards Ticker -->
-        <div class="awards-ticker-wrapper">
-            <div class="awards-ticker">
-                <!-- First set of awards -->
-                <div class="award-ticker-item">
-                    <div class="award-icon">🏆</div>
-                    <div class="award-content">
-                        <h3>Dean’s List Recognition</h3>
-                        <p>Bennett University • 2023-2024</p>
-                        <span class="award-desc">Recognized for academic excellence with GPA of 4.0.</span>
-                    </div>
-                </div>
-
-                <div class="award-ticker-item">
-                    <div class="award-icon">🎓</div>
-                    <div class="award-content">
-                        <h3>Top 3 Position – Industrial Project Showcase</h3>
-                        <p>Bennett University • Dec 2023</p>
-                        <span class="award-desc">Secured top 3 position for an innovative industrial project in the university showcase.</span>
-                    </div>
-                </div>
-
-                <div class="award-ticker-item">
-                    <div class="award-icon">⭐</div>
-                    <div class="award-content">
-                        <h3>Smart India Hackathon – University Level Finalist</h3>
-                        <p>Bennett University • Sep 2023</p>
-                        <span class="award-desc">Cleared university-level round and selected among top teams to represent Bennett University at the national Smart India Hackathon.</span>
-                    </div>
-                </div>
-
-                <div class="award-ticker-item">
-                    <div class="award-icon">🎓</div>
-                    <div class="award-content">
-                        <h3>Top 10 Finalist – University Hackathon - Comp A Thon</h3>
-                        <p>Bennett University • Sep 2022</p>
-                        <span class="award-desc">Ranked among top 10 teams for presenting a cutting-edge technical solution during an internal hackathon.</span>
-                    </div>
-                </div>
-
-                <div class="award-ticker-item">
-                    <div class="award-icon">🏅</div>
-                    <div class="award-content">
-                        <h3>100% Merit-Based Scholarship</h3>
-                        <p>Bennett University • Aug 2021</p>
-                        <span class="award-desc">Awarded a full 100% tuition waiver for the B.Tech program based on outstanding academic performance in Senior Secondary Education and Entrance Exams.</span>
-                    </div>
-                </div>
-
-                <div class="award-ticker-item">
-                    <div class="award-icon">🎓</div>
-                    <div class="award-content">
-                        <h3>Mathematics Olympiad – State Top 550</h3>
-                        <p>Secondary School</p>
-                        <span class="award-desc">Ranked in the top 550 at the state level for exceptional problem-solving skills in the Mathematics Olympiad.</span>
-                    </div>
-                </div>
-
-
-                <div class="award-ticker-item">
-                    <div class="award-icon">🏆</div>
-                    <div class="award-content">
-                        <h3>International English Olympiad – School Topper</h3>
-                        <p>Secondary School</p>
-                        <span class="award-desc">Achieved top 3 rank in school in the International English Olympiad, reflecting excellence in language proficiency.</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-    <!-- Contact Section -->
-    <section id="contact">
-        <div class="container">
-            <h2>GET IN TOUCH</h2>
-            <div class="contact-grid">
-                <div class="contact-item">
-                    <h3>EMAIL</h3>
-                    <a href="mailto:ghodkeaditya0909@gmail.com">ghodkeaditya0909@gmail.com</a>
-                </div>
-                <div class="contact-item">
-                    <h3>LOCATION</h3>
-                    <p style="color: var(--gray);">College Station, Texas</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 Aditya Rao Ghodke. All rights reserved.
-                <span class="footer-social" aria-hidden="false">
-                    <a href="https://github.com/ghodkeadityarao" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.207 11.387.6.111.793-.261.793-.577v-2.234C6.61 20.776 5.917 19.64 5.917 19.64c-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.562 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/>
-                        </svg>
-                    </a>
-                    <a href="https://www.linkedin.com/in/ghodkeadityarao" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                        </svg>
-                    </a>
-                </span>
-            </p>
-        </div>
-    </footer>
-
-    <style>
-        /* Skip link, keyboard focus and reduced motion */
-        .skip-link { position: absolute; left: 1rem; top: -4rem; background: var(--primary); color: #fff; padding: 0.6rem 1rem; border-radius: 8px; z-index: 1000; text-decoration: none; font-weight: 600; }
-        .skip-link:focus { top: 1rem; }
-        a:focus-visible, button:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-            .awards-ticker-wrapper { overflow-x: auto; }
-            .awards-ticker { width: max-content; }
-            section { opacity: 1 !important; transform: none !important; }
-        }
-
-        /* Footer social icons */
-        .footer-social {
-            display: inline-flex;
-            gap: 0.75rem;
-            margin-left: 0.75rem;
-            vertical-align: middle;
-        }
-
-        .footer-social a {
-            color: var(--white);
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 28px;
-            height: 28px;
-            border-radius: 6px;
-            transition: background 0.2s ease, color 0.2s ease;
-        }
-
-        .footer-social a:hover {
-            background: rgba(124, 140, 255,0.08);
+.close-modal:hover {
             color: var(--primary);
         }
+.modal-btn-primary{text-transform:none!important;letter-spacing:0!important;font-family:inherit}
+.modal-header h3,.modal-section h4{font-family:inherit}
 
-    .footer-social svg { width:18px; height:18px; fill: currentColor; }
-    </style>
+/* overrides: sentence case, calmer look on ported sections */
+.tab-btn{text-transform:none;letter-spacing:0;padding:.6rem 1.4rem;font-family:inherit;font-size:.95rem}
+.tab-btn.active{color:var(--accent-ink);box-shadow:none}
+.tab-btn:hover{box-shadow:none}
+.project-tabs{justify-content:center;margin-bottom:2rem}
+.education-grid{margin:6px 0 0;max-width:none;gap:1.5rem}
+.view-details-btn{text-transform:none;letter-spacing:0;font-family:inherit}
+.stat{text-transform:none}
+.projects-grid{grid-template-columns:repeat(2,1fr);gap:1.25rem}
+@media(max-width:760px){.projects-grid{grid-template-columns:1fr}}
+/* boxes */
+.bx{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.6rem 1.7rem;box-shadow:0 4px 20px rgba(20,21,31,.05)}
+.bx-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem}
+.bx h3{font-size:1.1rem;letter-spacing:-.01em}
+.edu-top{display:flex;gap:14px;align-items:flex-start}
+.edu-top img{width:48px;height:48px;border-radius:12px;object-fit:contain;background:#fff;border:1px solid var(--line);padding:5px;flex:none}
+.edu-name{flex:1;min-width:0}.edu-name h3{font-size:1.2rem}.deg{color:var(--ink);font-weight:500;margin-top:3px;line-height:1.4}
+.gpa-pill{flex:none;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:.85rem;padding:6px 14px;border-radius:999px;white-space:nowrap}
+.facts{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 22px;margin:18px 0 20px;color:var(--muted);font-size:.93rem;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.cw h4{font-size:.95rem;margin-bottom:10px}
+.ic{font-style:normal;margin-right:6px}
+.sk-bx h3{margin-bottom:14px}.sk-bx .tag{font-size:.84rem;padding:4px 11px;background:var(--surface-2);color:var(--ink)}
+.rs-bx{display:flex;flex-direction:column;gap:8px}.rs-bx:first-child{grid-column:span 2}
+.rs-bx p{color:var(--muted);font-size:.96rem}.when.pill{align-self:flex-start;background:var(--accent-soft);color:var(--accent);font-weight:600;padding:3px 12px;border-radius:999px;font-size:.8rem}
+.aw-bx{display:flex;flex-direction:column;gap:4px;padding:1.2rem 1.5rem}.aw-bx .when{color:var(--accent);font-weight:600;font-size:.82rem}.aw-bx p{color:var(--muted);font-size:.92rem}
+.rs-grid{margin-bottom:2.5rem}.aw-list{display:flex;flex-direction:column;gap:.75rem}
+.aw-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:.95rem 1.4rem;border-radius:12px;box-shadow:none}.aw-row .when{color:var(--accent);font-weight:600;font-size:.85rem;min-width:5.5rem}.aw-row strong{font-weight:600}.aw-d{color:var(--muted);font-size:.93rem;margin-left:auto;text-align:right}
+/* project cards */
+.live-btn{display:inline-block;vertical-align:baseline;margin-left:10px;padding:.42rem 1.3rem;line-height:1.3;border-radius:50px;border:2px solid var(--accent);color:var(--accent);font-weight:600;font-size:.9rem;background:transparent}
+.live-btn:hover{background:var(--accent);color:var(--accent-ink)}
+#personal-projects .projects-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:1.25rem}
+#personal-projects .project-card{width:calc((100% - 2.5rem)/3)}
+@media(max-width:1000px){#personal-projects .project-card{width:calc((100% - 1.25rem)/2)}}
+@media(max-width:640px){#personal-projects .project-card{width:100%}.bx-grid{grid-template-columns:1fr}.rs-bx:first-child.edu-top{flex-wrap:wrap}}
+/* experience: bento tabs */
+.xp{display:grid;grid-template-columns:300px 1fr;gap:14px}
+.xtabs{display:flex;flex-direction:column;gap:8px}
+.xtab{display:flex;align-items:center;gap:12px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s,transform .15s}
+.xtab img{width:38px;height:38px;border-radius:10px;object-fit:contain;background:#fff;border:1px solid var(--line);padding:4px;flex:none}
+.xtab b{display:block;font-size:.98rem}.xtab span{color:var(--muted);font-size:.82rem}
+.xtab:hover{transform:translateX(3px)}.xtab.on{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent)}
+.xpanel{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:32px;min-height:340px}.xpanel[hidden]{display:none}
+.xpanel h3{font-size:1.55rem;letter-spacing:-.025em}.xpanel .m{color:var(--muted);margin:4px 0 18px}
+.xpanel ul{padding-left:20px;display:flex;flex-direction:column;gap:10px}.xpanel li::marker{color:var(--accent)}
+.xpanel li strong{background:var(--accent-soft);color:var(--accent);padding:0 6px;border-radius:6px;font-weight:700}
+@media(max-width:860px){.xp{grid-template-columns:1fr}.xtabs{flex-direction:row;overflow-x:auto;padding-bottom:4px}.xtab{flex:none}.xpanel{padding:22px}}
 
-    <script>
-        // Project Tab Switching
-        function showProjects(category, button) {
-            document.querySelectorAll('.project-category').forEach(cat => {
-                cat.classList.remove('active');
-            });
-            
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.classList.remove('active');
-                btn.setAttribute('aria-selected', 'false');
-            });
-            
-            document.getElementById(category + '-projects').classList.add('active');
-            button.classList.add('active');
-            button.setAttribute('aria-selected', 'true');
-        }
+/* (case-study dialog removed) */
+dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%}
+dialog::backdrop{background:rgba(10,11,18,.55);backdrop-filter:blur(3px)}
+.sheet{position:relative;margin:4vh auto;max-width:760px;max-height:92vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:34px 36px 32px;box-shadow:0 30px 80px rgba(0,0,0,.35);color:var(--ink)}
+.sheet .metric{margin:10px 0 0}
+.crumb{font-size:.84rem;color:var(--muted);margin-bottom:14px}
+.crumb a{color:var(--accent);font-weight:600;cursor:pointer}
+.sheet h2{font-size:1.8rem;margin:8px 0 10px}
+.sheet .badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.sheet .lead{font-size:1.08rem;color:var(--muted);margin-bottom:6px}
+.sheet h4{font-size:1rem;color:var(--ink);margin:24px 0 8px}
+.sheet p{margin-bottom:8px}
+.sheet ul{padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.sheet li::marker{color:var(--accent)}
+.sheet .stackrow{margin-top:4px}
+.sheet .btns{margin-top:26px}
+.close{position:absolute;top:16px;right:16px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-size:.9rem}
+.pn a{color:var(--accent);font-weight:600;cursor:pointer}
 
-        // Modal Functions
-        let lastFocus = null;
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr;gap:26px}
+  .portrait{width:132px;height:132px;border-radius:22px}
+  .featured{grid-template-columns:1fr}
+  .diagram{border-left:0;border-top:1px solid var(--line)}
+  .cards,.skills{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr}
+  .awards{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .menu-btn{display:grid;margin-left:auto}
+  .links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 24px 16px;margin:0}
+  .links.open{display:flex}
+  .links .icon-btn{align-self:flex-start;margin-top:6px}
+  .row{grid-template-columns:30px 1fr}
+  .row-go{display:none}
+  .job-head{flex-wrap:wrap}
+  .dates{margin-left:58px;width:100%}
+  .sheet{margin:0;max-height:100vh;border-radius:0;padding:28px 20px}
+  .featured .copy{padding:24px}
+}
+@media (max-width:760px){
+  .edu-grid{grid-template-columns:1fr;gap:28px}
+  .tl-item{padding-left:62px}
+  .tl-logo{width:42px;height:42px}
+  .tl::before{left:20px}
+  .tl-head{flex-direction:column;gap:2px}
+  .dates{margin:0!important;width:auto!important}
+  .sk-row{grid-template-columns:1fr;gap:8px}
+  .rs-row,.aw li{grid-template-columns:1fr;gap:4px}
+  .aw li{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="images/favicon.svg" alt=""><span>Aditya Rao Ghodke</span></a>
+    <button class="icon-btn menu-btn" id="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="#top" data-s="top">Home</a>
+      <a href="#education" data-s="education">Education</a>
+      <a href="#experience" data-s="experience">Experience</a>
+      <a href="#projects" data-s="projects">Projects</a>
+      <a href="#skills" data-s="skills">Skills</a>
+      <a href="#about" data-s="about">About</a>
+      <button class="icon-btn" id="theme" aria-label="Toggle dark mode" title="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+    </nav>
+  </div>
+</header>
 
-        function showModal(projectId) {
-            const modal = document.getElementById('modal-' + projectId);
-            lastFocus = document.activeElement;
-            modal.classList.add('active');
-            document.body.style.overflow = 'hidden';
-            const close = modal.querySelector('.close-modal');
-            if (close) close.focus();
-        }
+<main id="top">
+<div class="hero">
+  <div class="wrap hero-grid">
+    <img class="portrait" src="images/website_image.png" alt="Portrait of Aditya Rao Ghodke">
+    <div>
+      <span class="kicker">Data Scientist &amp; ML Engineer</span>
+      <h1>Aditya Rao Ghodke</h1>
+      <p class="lede">I build LLM agents and data systems that hold up on messy, real data, and I measure whether they work. MS Data Science at Texas A&amp;M, graduating May 2027.</p>
+      <div class="btns" style="margin-top:26px">
+        <a class="btn primary" href="#experience">View Experience &darr;</a>
+        <a class="btn" href="https://github.com/ghodkeadityarao" target="_blank" rel="noopener">GitHub &nearr;</a>
+        <a class="btn" href="https://www.linkedin.com/in/ghodkeadityarao" target="_blank" rel="noopener">LinkedIn &nearr;</a>
+      </div>
+    </div>
+  </div>
+</div>
 
-        function closeModal(projectId) {
-            const modal = document.getElementById('modal-' + projectId);
-            modal.classList.remove('active');
-            document.body.style.overflow = 'auto';
-            if (lastFocus) lastFocus.focus();
-        }
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head"><h2>Education</h2></div>
+    <p class="sec-sub">Where I study, and what I've studied.</p>
+    <div class="bx-grid edu-grid2"><article class="bx edu-bx">
+  <div class="edu-top"><img src="images/tamu.png" alt="Texas A&amp;M University logo"><div class="edu-name"><h3>Texas A&amp;M University</h3><p class="deg">Master of Science in Data Science (Computer Science)</p></div><span class="gpa-pill">GPA 4.0/4.0</span></div>
+  <div class="facts"><span>📅 Aug 2025 to May 2027</span><span>📍 College Station, Texas</span></div>
+  <div class="cw"><h4>Relevant Coursework</h4><div class="tags"><span class="tag">Information Storage &amp; Retrieval</span><span class="tag">AI</span><span class="tag">Reinforcement Learning</span><span class="tag">Big Data</span><span class="tag">Directed Studies (LLMs)</span><span class="tag">Mathematical Foundations for Data Science</span></div></div>
+</article><article class="bx edu-bx">
+  <div class="edu-top"><img src="images/bu.png" alt="Bennett University logo"><div class="edu-name"><h3>Bennett University</h3><p class="deg">Bachelor of Technology in Computer Science Engineering</p></div><span class="gpa-pill">CGPA 3.86/4.0</span></div>
+  <div class="facts"><span>📅 Sep 2021 to Jun 2025</span><span>📍 Greater Noida, India</span></div>
+  <div class="cw"><h4>Relevant Coursework</h4><div class="tags"><span class="tag">Data Structures and Algorithms</span><span class="tag">Operating Systems</span><span class="tag">Statistics</span><span class="tag">Databases</span><span class="tag">Data Modeling</span><span class="tag">Undergraduate Research</span></div></div>
+</article></div>
+  </div>
+</section>
 
-        // Close modal when clicking outside
-        window.onclick = function(event) {
-            if (event.target.classList.contains('modal')) {
-                event.target.classList.remove('active');
-                document.body.style.overflow = 'auto';
-            }
-        }
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head"><h2>Experience</h2></div>
+    <p class="sec-sub">Pick a company to read what I did there.</p>
+    <div class="xp"><div class="xtabs"><button class="xtab on" type="button"><img src="images/xometry.png" alt=""><div><b>Xometry</b><span>Jun 2026 to Dec 2026</span></div></button><button class="xtab" type="button"><img src="images/tamu.png" alt=""><div><b>Texas A&amp;M University</b><span>Jan 2026 to May 2026</span></div></button><button class="xtab" type="button"><img src="images/frontpage.jpeg" alt=""><div><b>Front Page</b><span>Mar 2025 to Jun 2025</span></div></button><button class="xtab" type="button"><img src="images/scaler.jpg" alt=""><div><b>Scaler</b><span>Jun 2024 to Dec 2024</span></div></button><button class="xtab" type="button"><img src="images/publicis.png" alt=""><div><b>Publicis Groupe</b><span>Apr 2023 to Jun 2023</span></div></button></div><div><div class="xpanel"><h3>Data Scientist Intern</h3><div class="m">Xometry &middot; Boston, MA / Remote &middot; Jun 2026 to Dec 2026</div><ul><li>Built 2 Claude Code agents used by <strong>10+</strong> people: one publishes code analysis to Confluence weekly, one answers team questions from dbt and Snowflake code.</li><li>Rebuilt bot detection as daily, time-based logic, cutting falsely flagged users <strong>from 200 to around 30</strong>.</li><li>Built sessionization in dbt over 4 sources and <strong>20M</strong> events, now the single session source for product, analytics and data teams.</li><li>Consolidated 20 dbt models into 1, with unique and not null tests.</li><li>Analyzed a payments experiment on 188 partners using difference-in-differences with guardrail metrics.</li><li>Built Streamlit in Snowflake apps for bidding and sourcing, cutting sourcing app load time <strong>82%</strong>.</li><li>Built an LLM pipeline that groups feedback from <strong>250+</strong> partners by topic.</li></ul></div><div class="xpanel" hidden><h3>Student Assistant (Data &amp; AI), Department of Statistics</h3><div class="m">Texas A&amp;M University &middot; College Station, Texas &middot; Jan 2026 to May 2026</div><ul><li>Built a Python script that uses an LLM to find and fix accessibility issues in course files across <strong>4+</strong> courses.</li><li>Cut manual editing time <strong>50%</strong> by automating the fixes.</li><li>Automated end-to-end data pipelines for course data collection and reporting, lifting operational efficiency by <strong>40%</strong>.</li></ul></div><div class="xpanel" hidden><h3>Data Science Intern</h3><div class="m">Front Page &middot; Bangalore, India &middot; Mar 2025 to Jun 2025</div><ul><li>Built near real-time BigQuery pipelines over <strong>1M+</strong> daily events.</li><li>Powered personalization signals for <strong>200K+</strong> active users, lifting engagement <strong>20%</strong>.</li><li>Trained user clustering models tracked in MLflow across 8 content verticals.</li><li>Raised notification open rates <strong>12%</strong> from before to after.</li></ul></div><div class="xpanel" hidden><h3>Data Science Intern</h3><div class="m">Scaler &middot; Bangalore, India &middot; Jun 2024 to Dec 2024</div><ul><li>Ran A/B experiments that raised visit to lead conversion from <strong>7%</strong> to <strong>14%</strong>.</li><li>Built Python data pipelines and rewrote slow SQL, cutting reporting latency <strong>40%</strong>.</li><li>Built an LLM-based SQL generator that turns plain English into queries across <strong>10+</strong> tables.</li><li>Built Power BI dashboards with automated data loads.</li></ul></div><div class="xpanel" hidden><h3>Data Science Intern</h3><div class="m">Publicis Groupe &middot; Noida, India &middot; Apr 2023 to Jun 2023</div><ul><li>Built time-series models on 10 years of daily NSE data.</li><li>Forecast prices with ARIMA and SARIMA and volatility with GARCH.</li></ul></div></div></div>
+  </div>
+</section>
 
-        // Close modal on Escape key
-        document.addEventListener('keydown', function(event) {
-            if (event.key === 'Escape') {
-                document.querySelectorAll('.modal').forEach(modal => {
-                    modal.classList.remove('active');
-                });
-                document.body.style.overflow = 'auto';
-                if (lastFocus) lastFocus.focus();
-            }
-        });
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head"><h2>Projects</h2></div>
+    <p class="sec-sub">Research projects and personal projects. Open any card for the details.</p>
+    
 
-        // Typewriter effect
-        const texts = [
-            'AI/ML ENGINEER',
-            'DATA SCIENTIST', 
-            'RESEARCHER',
-            'PROBLEM SOLVER',
-            'INNOVATION ENTHUSIAST'
-        ];
-        let textIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
-        const typingSpeed = 100;
-        const deletingSpeed = 50;
-        const pauseTime = 2000;
+<!-- Project Category Tabs -->
+<div class="project-tabs">
+<button class="tab-btn active" data-tab="research">Research Projects</button>
+<button class="tab-btn" data-tab="personal">Personal Projects</button>
+</div>
+<!-- Research Projects -->
+<div class="project-category active" id="research-projects">
+<div class="projects-grid">
+<div class="project-card">
+<div class="project-header">
+<h3>Sleep Stage Classification of EEG Signals</h3>
+</div>
+<div class="project-body">
+<p>Sleep-EDF recordings split into 30-second chunks, time-frequency features and 5 classifiers.</p>
+<div class="project-stats">
+<span class="stat">92.80% Accuracy (MLP)</span>
+<span class="stat">5 Classifiers</span>
+</div>
+<button class="view-details-btn" onclick="showModal('sleep')">View Details</button>
+</div>
+</div>
+<div class="project-card">
+<div class="project-header">
+<h3>Object Detection in Dark Images</h3>
+</div>
+<div class="project-body">
+<p>YOLOv8n trained on 7,363 low-light ExDark images, comparing raw and MIRNet-enhanced input.</p>
+<div class="project-stats">
+<span class="stat">mAP50: 0.742 (raw)</span>
+<span class="stat">7,363 Images</span>
+</div>
+<button class="view-details-btn" onclick="showModal('object-detection')">View Details</button>
+</div>
+</div>
+<div class="project-card">
+<div class="project-header">
+<h3>CityRouteX: Delhi Metro Route Planner</h3>
+</div>
+<div class="project-body">
+<p>Fastest and fewest-transfer routes across 244 stations and 9 lines, with fares.</p>
+<div class="project-stats">
+<span class="stat">244 Stations, 9 Lines</span>
+<span class="stat">39x Faster</span>
+</div>
+<button class="view-details-btn" onclick="showModal('cityroutex')">View Details</button><a class="live-btn" href="https://cityroutex-delhi-metro.onrender.com/" rel="noopener" target="_blank">Live Demo ↗</a>
+</div>
+</div>
+<div class="project-card">
+<div class="project-header">
+<h3>Satellite Land Cover Mapping</h3>
+</div>
+<div class="project-body">
+<p>Unsupervised clustering of multispectral satellite imagery of Lucknow into barren land, urban area, vegetation and water, comparing 5 algorithms.</p>
+<div class="project-stats">
+<span class="stat">5 Clustering Algorithms</span>
+<span class="stat">4 Land Cover Classes</span>
+</div>
+<button class="view-details-btn" onclick="showModal('landcover')">View Details</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Personal Projects -->
+<div class="project-category" id="personal-projects">
+<div class="projects-grid">
+<div class="project-card">
+<div class="project-header">
+<h3>Data Question Agent</h3>
+</div>
+<div class="project-body">
+<p>Ask a database questions in plain English. Gemini writes the SQL, which runs read-only behind three guardrail layers.</p>
+<div class="project-stats">
+<span class="stat">38/40 Test Questions Correct</span>
+<span class="stat">25/25 Attacks Stopped</span>
+</div>
+<button class="view-details-btn" onclick="showModal('data-question-agent')">View Details</button><a class="live-btn" href="https://data-question-agent.onrender.com/" rel="noopener" target="_blank">Live Demo ↗</a>
+</div>
+</div>
+<div class="project-card">
+<div class="project-header">
+<h3>Contract Court</h3>
+</div>
+<div class="project-body">
+<p>Finds which reports a data change will break, agrees a safe plan with the affected teams and enforces it as a contract.</p>
+<div class="project-stats">
+<span class="stat">763 Impact Tests</span>
+<span class="stat">33 Generated Reports</span>
+</div>
+<button class="view-details-btn" onclick="showModal('contract-court')">View Details</button><a class="live-btn" href="https://contract-court.streamlit.app/" rel="noopener" target="_blank">Live Demo ↗</a>
+</div>
+</div>
+<div class="project-card">
+<div class="project-header">
+<h3>Wacky-Wheels Control Tower</h3>
+</div>
+<div class="project-body">
+<p>Agentic control tower for a just-in-time automaker, on mock enterprise systems, with every plan checked before it runs.</p>
+<div class="project-stats">
+<span class="stat">879 Tool Calls, 0 Failed</span>
+<span class="stat">15 Recorded Events</span>
+</div>
+<button class="view-details-btn" onclick="showModal('control-tower')">View Details</button><a class="live-btn" href="https://wacky-wheels-control-tower.streamlit.app/" rel="noopener" target="_blank">Live Demo ↗</a>
+</div>
+</div>
+<div class="project-card">
+<div class="project-header">
+<h3>Zenvest AI: ETF Recommender</h3>
+</div>
+<div class="project-body">
+<p>Turns a plain-English investment goal into explained ETF picks from 2,264 funds, using an LLM, XGBoost and SHAP.</p>
+<div class="project-stats">
+<span class="stat">42/42 Goals Read Correctly</span>
+<span class="stat">2,264 ETFs</span>
+</div>
+<button class="view-details-btn" onclick="showModal('zenvest')">View Details</button><a class="live-btn" href="https://zenvest-ai.onrender.com/" rel="noopener" target="_blank">Live Demo ↗</a>
+</div>
+</div>
+<div class="project-card">
+<div class="project-header">
+<h3>Highway Merging with Deep Reinforcement Learning</h3>
+</div>
+<div class="project-body">
+<p>DQN agents learn to merge onto a highway in simulation and are tested at changing traffic densities. CSCE 642 course project.</p>
+<div class="project-stats">
+<span class="stat">5.7% Collision Rate</span>
+<span class="stat">vs 13.4% Rule-Based</span>
+</div>
+<button class="view-details-btn" onclick="showModal('highway-drl')">View Details</button><a class="live-btn" href="https://ghodkeaditya-highway-merge-drl.hf.space" rel="noopener" target="_blank">Live Demo ↗</a>
+</div>
+</div>
+<div class="project-card">
+<div class="project-header">
+<h3>Chat With Documents</h3>
+</div>
+<div class="project-body">
+<p>Upload files, including scanned PDFs, and ask questions. Every answer cites its source.</p>
+<div class="project-stats">
+<span class="stat">90.5% Right Passage First</span>
+<span class="stat">vs 73.6% Original</span>
+</div>
+<button class="view-details-btn" onclick="showModal('chat-docs')">View Details</button><a class="live-btn" href="https://ask-any-document.streamlit.app/" rel="noopener" target="_blank">Live Demo ↗</a>
+</div>
+</div>
+<div class="project-card">
+<div class="project-header">
+<h3>Kubernetes Docs Chatbot</h3>
+</div>
+<div class="project-body">
+<p>Answers Kubernetes questions from 1,122 pages of official documentation with citations, using keyword and meaning-based search.</p>
+<div class="project-stats">
+<span class="stat">92.3% Top-5 Hit Rate</span>
+<span class="stat">1,122 Doc Pages</span>
+</div>
+<button class="view-details-btn" onclick="showModal('k8s-chatbot')">View Details</button><a class="live-btn" href="https://kubernetes-chatbot.streamlit.app/" rel="noopener" target="_blank">Live Demo ↗</a>
+</div>
+</div>
+<div class="project-card">
+<div class="project-header">
+<h3>House Edge: Probabilistic Forecasting</h3>
+</div>
+<div class="project-body">
+<p>Bayesian model that forecasts slot-machine payout probabilities from spin history. NumPy only.</p>
+<div class="project-stats">
+<span class="stat">0.018 / 0.015 Error</span>
+<span class="stat">vs 1.00 Baseline</span>
+</div>
+<button class="view-details-btn" onclick="showModal('house-edge')">View Details</button>
+</div>
+</div>
+<div class="project-card">
+<div class="project-header">
+<h3>DoubleStack: Short Deck PLO5 Poker Bot</h3>
+</div>
+<div class="project-body">
+<p>Monte Carlo equity, opponent modelling and a small neural-network advisor.</p>
+<div class="project-stats">
+<span class="stat">Beat 4/4 Baseline Bots</span>
+<span class="stat">22 Practice Opponents Beaten</span>
+</div>
+<button class="view-details-btn" onclick="showModal('doublestack')">View Details</button>
+</div>
+</div>
+<div class="project-card">
+<div class="project-header">
+<h3>ResuMate: Resume Analyzer</h3>
+</div>
+<div class="project-body">
+<p>Scores a resume out of 100 from 18 checks, shows the lines behind each lost point, matches a job post and suggests roles. No LLM.</p>
+<div class="project-stats">
+<span class="stat">18 Checks, Scored /100</span>
+<span class="stat">83.6% Role Accuracy</span>
+</div>
+<button class="view-details-btn" onclick="showModal('resumate')">View Details</button>
+</div>
+</div>
+<div class="project-card">
+<div class="project-header">
+<h3>Conversational AI Chatbot</h3>
+</div>
+<div class="project-body">
+<p>Flask chat app with streaming Gemini replies, instant answers for time, date and names, and rate limits.</p>
+<div class="project-stats">
+<span class="stat">104/105 Test Messages</span>
+<span class="stat">Streaming Gemini Replies</span>
+</div>
+<button class="view-details-btn" onclick="showModal('conv-chatbot')">View Details</button><a class="live-btn" href="https://conv-ai-chatbot.onrender.com" rel="noopener" target="_blank">Live Demo ↗</a>
+</div>
+</div>
+<div class="project-card">
+<div class="project-header">
+<h3>Blackjack Win Probability Calculator</h3>
+</div>
+<div class="project-body">
+<p>Simulated win odds over a 6-deck shoe, checked against an exact calculation (worst error 0.74 points).</p>
+<div class="project-stats">
+<span class="stat">6-Deck Shoe</span>
+<span class="stat">0.74 Pt Worst Error</span>
+</div>
+<button class="view-details-btn" onclick="showModal('blackjack')">View Details</button><a class="live-btn" href="https://blackjackwinprobability.streamlit.app" rel="noopener" target="_blank">Live Demo ↗</a>
+</div>
+</div>
+<div class="project-card">
+<div class="project-header">
+<h3>Stock Forecasting Study</h3>
+</div>
+<div class="project-body">
+<p>Walk-forward tests of 10 models on 8 stocks. No price model beat repeating the last close, while volatility proved predictable.</p>
+<div class="project-stats">
+<span class="stat">10 Models, 8 Stocks</span>
+<span class="stat">Walk-Forward Tests</span>
+</div>
+<button class="view-details-btn" onclick="showModal('stocks')">View Details</button>
+</div>
+</div>
+<div class="project-card">
+<div class="project-header">
+<h3>LogGPT: IT Log Analyzer (co-built)</h3>
+</div>
+<div class="project-body">
+<p>Smart India Hackathon project exploring LLM-based log analysis with Logstash and Elasticsearch.</p>
+<div class="project-stats">
+<span class="stat">Smart India Hackathon</span>
+<span class="stat">Logstash + Elasticsearch</span>
+</div>
+<button class="view-details-btn" onclick="showModal('loggpt')">View Details</button>
+</div>
+</div>
+</div>
+</div>
 
-        function typeWriter() {
-            const taglineElement = document.getElementById('typed-tagline');
-            const currentText = texts[textIndex];
-            
-            if (!isDeleting) {
-                taglineElement.textContent = currentText.substring(0, charIndex);
-                charIndex++;
-                
-                if (charIndex > currentText.length) {
-                    isDeleting = true;
-                    setTimeout(typeWriter, pauseTime);
-                    return;
-                }
-            } else {
-                taglineElement.textContent = currentText.substring(0, charIndex);
-                charIndex--;
-                
-                if (charIndex === 0) {
-                    isDeleting = false;
-                    textIndex = (textIndex + 1) % texts.length;
-                }
-            }
-            
-            setTimeout(typeWriter, isDeleting ? deletingSpeed : typingSpeed);
-        }
+  </div>
+</section>
 
-        // Start typewriter effect after page load
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        window.addEventListener('load', () => {
-            if (reduceMotion) {
-                document.getElementById('typed-tagline').textContent = texts[0];
-            } else {
-                setTimeout(typeWriter, 500);
-            }
-        });
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head"><h2>Skills and Tooling</h2></div>
+    <p class="sec-sub">What I reach for most.</p>
+    <div class="bx-grid"><article class="bx sk-bx"><h3>AI and ML</h3><div class="tags"><span class="tag"><i class="ic">🧠</i>LLMs</span><span class="tag"><i class="ic">📚</i>RAG</span><span class="tag"><i class="ic">🤖</i>AI Agents</span><span class="tag"><i class="ic">🕸️</i>Multi-Agent Systems</span><span class="tag"><i class="ic">🦜</i>LangChain</span><span class="tag"><i class="ic">🔎</i>FAISS</span><span class="tag"><i class="ic">🤗</i>Hugging Face</span><span class="tag"><i class="ic">🔬</i>Scikit-learn</span><span class="tag"><i class="ic">🌲</i>XGBoost</span><span class="tag"><i class="ic">🔥</i>PyTorch</span><span class="tag"><i class="ic">🧮</i>TensorFlow</span><span class="tag"><i class="ic">💬</i>NLP</span><span class="tag"><i class="ic">👁️</i>Computer Vision</span><span class="tag"><i class="ic">🎮</i>Reinforcement Learning</span><span class="tag"><i class="ic">⭐</i>Recommendation Systems</span><span class="tag"><i class="ic">📈</i>Time-Series Forecasting</span></div></article><article class="bx sk-bx"><h3>AI Tools</h3><div class="tags"><span class="tag"><i class="ic">🧑‍💻</i>Claude Code</span><span class="tag"><i class="ic">🖱️</i>Cursor</span><span class="tag"><i class="ic">⌨️</i>Codex</span><span class="tag"><i class="ic">❄️</i>Snowflake Cortex</span></div></article><article class="bx sk-bx"><h3>Languages</h3><div class="tags"><span class="tag"><i class="ic">🐍</i>Python</span><span class="tag"><i class="ic">🗄️</i>SQL</span><span class="tag"><i class="ic">⚙️</i>C++</span><span class="tag"><i class="ic">☕</i>Java</span><span class="tag"><i class="ic">🔷</i>TypeScript</span><span class="tag"><i class="ic">🟨</i>JavaScript</span><span class="tag"><i class="ic">📊</i>R</span></div></article><article class="bx sk-bx"><h3>Web</h3><div class="tags"><span class="tag"><i class="ic">⚛️</i>React</span><span class="tag"><i class="ic">⚡</i>FastAPI</span><span class="tag"><i class="ic">🧪</i>Flask</span><span class="tag"><i class="ic">🎈</i>Streamlit</span></div></article><article class="bx sk-bx"><h3>Data Engineering</h3><div class="tags"><span class="tag"><i class="ic">❄️</i>Snowflake</span><span class="tag"><i class="ic">🔍</i>BigQuery</span><span class="tag"><i class="ic">🧱</i>Databricks</span><span class="tag"><i class="ic">🛠️</i>dbt</span><span class="tag"><i class="ic">🌬️</i>Airflow</span><span class="tag"><i class="ic">🔄</i>ETL</span><span class="tag"><i class="ic">⏱️</i>Sessionization</span><span class="tag"><i class="ic">🛡️</i>Bot Detection</span></div></article><article class="bx sk-bx"><h3>Experimentation and Statistics</h3><div class="tags"><span class="tag"><i class="ic">🧫</i>A/B Testing</span><span class="tag"><i class="ic">📉</i>Difference-in-Differences</span><span class="tag"><i class="ic">⚖️</i>Hypothesis Testing</span><span class="tag"><i class="ic">🎲</i>Bayesian Inference</span><span class="tag"><i class="ic">🎰</i>Monte Carlo Simulation</span></div></article><article class="bx sk-bx"><h3>Analytics</h3><div class="tags"><span class="tag"><i class="ic">📗</i>Excel</span><span class="tag"><i class="ic">📋</i>Google Sheets</span><span class="tag"><i class="ic">👀</i>Looker</span><span class="tag"><i class="ic">🟡</i>Power BI</span><span class="tag"><i class="ic">📊</i>Tableau</span><span class="tag"><i class="ic">📣</i>Amplitude</span><span class="tag"><i class="ic">🏷️</i>Google Tag Manager</span><span class="tag"><i class="ic">🧭</i>MLflow</span></div></article><article class="bx sk-bx"><h3>Cloud and Tools</h3><div class="tags"><span class="tag"><i class="ic">🐳</i>Docker</span><span class="tag"><i class="ic">☁️</i>AWS</span><span class="tag"><i class="ic">🌿</i>Git</span><span class="tag"><i class="ic">🐙</i>GitHub</span></div></article></div>
+  </div>
+</section>
 
-        // Smooth reveal on scroll
-        const observerOptions = {
-            threshold: 0,
-            rootMargin: '0px 0px -100px 0px'
-        };
+<section id="research">
+  <div class="wrap">
+    <div class="sec-head"><h2>Research and Awards</h2></div>
+    <p class="sec-sub">Papers and research projects, plus recognition from Bennett University.</p>
+    <h3 class="sub-h">Research</h3>
+    <div class="bx-grid rs-grid"><article class="bx rs-bx"><span class="when pill">Paper</span><h3>Data-Driven Intra-City Navigation: Exploring Shortest and Fastest Routes via Dijkstra&#x27;s Algorithm</h3><p>IEEE ICPEICES 2024. Author, accepted and presented. With Dr. Shailendra Pratap Singh, Bennett University.</p><a class="more" href="#" data-open="cityroutex">See the CityRouteX Project &rarr;</a></article><article class="bx rs-bx"><span class="when pill">In Progress</span><h3>Multi-Agent AI Framework for Computing Education</h3><p>Texas A&amp;M, with Dr. Ming Xia. Building human-in-the-loop LLM teaching-assistant agents.</p></article><article class="bx rs-bx"><span class="when pill">Undergrad</span><h3>Sleep Stage Classification of EEG Signals</h3><p>With Dr. Deepika Pantola. MLP performed best at 92.80% accuracy on a random split of chunks (not split by person).</p><a class="more" href="#" data-open="sleep">Read the Case Study &rarr;</a></article><article class="bx rs-bx"><span class="when pill">Project</span><h3>Object Detection in Dark Images</h3><p>YOLOv8n trained on 7,363 low-light ExDark images. Raw images scored 0.742 mAP50 against 0.701 with MIRNet, so enhancement did not help in this test.</p><a class="more" href="#" data-open="object-detection">Read the Case Study &rarr;</a></article><article class="bx rs-bx"><span class="when pill">Project</span><h3>Satellite Land Cover Mapping</h3><p>Unsupervised clustering of multispectral satellite imagery of Lucknow into barren land, urban area, vegetation and water, comparing 5 algorithms.</p><a class="more" href="#" data-open="landcover">Read the Case Study &rarr;</a></article></div>
+    <h3 class="sub-h">Awards</h3>
+    <div class="aw-list"><div class="bx aw-row"><span class="when">2023 to 2024</span><strong>Dean&#x27;s List</strong><span class="aw-d">Bennett University. GPA 4.0.</span></div><div class="bx aw-row"><span class="when">Dec 2023</span><strong>Top 3, Industrial Project Showcase</strong><span class="aw-d">Bennett University</span></div><div class="bx aw-row"><span class="when">Sep 2023</span><strong>Smart India Hackathon, University-level Finalist</strong><span class="aw-d">Bennett University</span></div><div class="bx aw-row"><span class="when">Sep 2022</span><strong>Top 10 Finalist, Comp-A-Thon Hackathon</strong><span class="aw-d">Bennett University</span></div><div class="bx aw-row"><span class="when">Aug 2021</span><strong>100% Merit Scholarship</strong><span class="aw-d">Bennett University</span></div><div class="bx aw-row"><span class="when">School</span><strong>Mathematics Olympiad</strong><span class="aw-d">State top 550</span></div><div class="bx aw-row"><span class="when">School</span><strong>International English Olympiad</strong><span class="aw-d">Top 3 in school</span></div></div>
+  </div>
+</section>
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
+<section id="about" class="about">
+  <div class="wrap">
+    <div class="sec-head"><h2>About Me</h2></div>
+    <div class="about-body" style="margin-top:24px">
+      <p>I'm a Data Science graduate student at Texas A&amp;M University, working on LLMs, AI agents, machine learning and data engineering. I like building systems that hold up on messy, real data, and measuring whether they work.</p>
+      <p>At Xometry, as a Data Scientist Intern, I built Claude Code agents, rebuilt bot detection and sessionization, and shipped Streamlit apps used across teams. Before that I held data science internships at Front Page, Scaler and Publicis Groupe, and worked as a Student Assistant in Texas A&amp;M's Department of Statistics. My undergraduate research on intra-city navigation was accepted and presented at IEEE ICPEICES 2024.</p>
+      <div class="contact">
+        <a href="mailto:ghodkeaditya0909@gmail.com">Email me</a>
+        <a href="https://github.com/ghodkeadityarao" target="_blank" rel="noopener">GitHub &nearr;</a>
+        <a href="https://www.linkedin.com/in/ghodkeadityarao" target="_blank" rel="noopener">LinkedIn &nearr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
 
-        // Observe all sections for smooth reveal
-        window.addEventListener('load', () => {
-            if (reduceMotion) return;
-            document.querySelectorAll('section').forEach(section => {
-                section.style.opacity = '0';
-                section.style.transform = 'translateY(30px)';
-                section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-                observer.observe(section);
-            });
-        });
-    </script>
+<footer>
+  <div class="wrap foot">
+    <span>Aditya Rao Ghodke &middot; College Station, Texas</span>
+    <span><a href="https://github.com/ghodkeadityarao" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/ghodkeadityarao" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:ghodkeaditya0909@gmail.com">Email</a></span>
+  </div>
+</footer>
+
+<div class="modal" id="modal-sleep">
+<div class="modal-content">
+<button class="close-modal" onclick="closeModal('sleep')">×</button>
+<div class="modal-header">
+<h3>Sleep Stage Classification of EEG Signals</h3>
+</div>
+<div class="modal-section">
+<h4>Overview</h4>
+<p>Sleep-EDF recordings split into 30-second chunks, time-frequency features, 5 classifiers.</p>
+</div>
+<div class="modal-section">
+<h4>Highlights</h4>
+<ul>
+<li>Used the Sleep-EDF dataset containing EEG recordings totaling 23.6 hours.</li>
+<li>Extracted time-frequency features using Pseudo Wigner-Ville Distribution and fed them to the classifiers as images.</li>
+<li>Compared Logistic Regression, KNN, Decision Trees, Random Forest and MLP.</li>
+<li>MLP performed best at 92.80% accuracy on a random split of chunks (not split by person).</li>
+</ul>
+</div>
+<div class="modal-footer">
+<a class="modal-btn-primary" href="https://github.com/ghodkeadityarao/Sleep-Stage-Classification-of-EEG-Signals" rel="noopener noreferrer" style="margin-right: 0.75rem;" target="_blank">View on GitHub</a>
+</div>
+</div>
+</div>
+<div class="modal" id="modal-object-detection">
+<div class="modal-content">
+<button class="close-modal" onclick="closeModal('object-detection')">×</button>
+<div class="modal-header">
+<h3>Object Detection in Dark Images</h3>
+</div>
+<div class="modal-section">
+<h4>Overview</h4>
+<p>YOLOv8n trained on NVIDIA GPUs over 7,363 low-light images from ExDark, comparing raw and MIRNet-enhanced input.</p>
+</div>
+<div class="modal-section">
+<h4>Highlights</h4>
+<ul>
+<li>Raw images scored 0.742 mAP50 against 0.701 with MIRNet, so enhancement did not help in this test.</li>
+</ul>
+</div>
+<div class="modal-footer">
+<a class="modal-btn-primary" href="https://github.com/ghodkeadityarao/Object-Detection-in-Dark-Images" rel="noopener noreferrer" style="margin-right: 0.75rem;" target="_blank">View on GitHub</a>
+</div>
+</div>
+</div>
+<div class="modal" id="modal-cityroutex">
+<div class="modal-content">
+<button class="close-modal" onclick="closeModal('cityroutex')">×</button>
+<div class="modal-header">
+<h3>CityRouteX: Delhi Metro Route Planner</h3>
+</div>
+<div class="modal-section">
+<h4>Overview</h4>
+<p>Fastest and fewest-transfer routes across 244 stations and 9 lines, with fares.</p>
+</div>
+<div class="modal-section">
+<h4>Highlights</h4>
+<ul>
+<li>Matched networkx on all 59,292 station pairs and ran 39 times faster than the original version.</li>
+</ul>
+</div>
+<div class="modal-footer">
+<a class="modal-btn-primary" href="https://github.com/ghodkeadityarao/CityRouteX-Optimizing-Intra-City-Navigation-using-Dijkstra-s-Algorithm" rel="noopener noreferrer" style="margin-right: 0.75rem;" target="_blank">View on GitHub</a>
+<a class="modal-btn-primary" href="https://cityroutex-delhi-metro.onrender.com/" rel="noopener noreferrer" target="_blank">Live Demo</a>
+</div>
+</div>
+</div>
+<div class="modal" id="modal-landcover">
+<div class="modal-content">
+<button class="close-modal" onclick="closeModal('landcover')">×</button>
+<div class="modal-header">
+<h3>Satellite Land Cover Mapping</h3>
+</div>
+<div class="modal-section">
+<h4>Objective</h4>
+<p>To classify land cover in multispectral satellite imagery of Lucknow, India into barren land, urban area, vegetation, and water using unsupervised clustering, without relying on labeled training data.</p>
+</div>
+<div class="modal-section">
+<h4>Approach</h4>
+<ul>
+<li>Collected multispectral satellite imagery of Lucknow and extracted spectral bands 2, 3, and 4, corresponding to key wavelengths for surface-feature analysis.</li>
+<li>Read each band with the rasterio library and stacked them into a single multi-band raster array.</li>
+<li>Reshaped the stacked array into a tabular (pixel × band) format suitable for clustering algorithms.</li>
+<li>Implemented and compared five clustering algorithms: K-Means, Fuzzy C-Means, DBSCAN, Mini-Batch K-Means, and Bisecting K-Means.</li>
+</ul>
+</div>
+<div class="modal-section">
+<h4>Results</h4>
+<ul>
+<li>K-Means identified four land cover classes: Urban Area (21.5%), Vegetation (21.0%), Barren Land (20.7%), and Water (10.2%), with the remainder attributable to no-data gaps from the satellite's tilted scan path.</li>
+<li>Fuzzy C-Means produced a comparable breakdown: Vegetation (25.7%), Water (20.0%), Urban Area (19.7%), and Barren Land (13.0%).</li>
+<li>On the full image, the unsupervised approach outperformed a supervised baseline run on cropped subsets; DBSCAN proved infeasible on the full image due to memory constraints.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="modal" id="modal-data-question-agent">
+<div class="modal-content">
+<button class="close-modal" onclick="closeModal('data-question-agent')">×</button>
+<div class="modal-header">
+<h3>Data Question Agent</h3>
+</div>
+<div class="modal-section">
+<h4>Overview</h4>
+<p>Ask a database questions in plain English. Gemini writes the SQL, which runs read-only behind three guardrail layers. React and TypeScript front end streams each query and safety check, with sortable tables, charts and history.</p>
+</div>
+<div class="modal-section">
+<h4>Highlights</h4>
+<ul>
+<li>38 of 40 test questions correct in one run, 25 of 25 attacks stopped.</li>
+</ul>
+</div>
+<div class="modal-section">
+<h4>Stack</h4>
+<p>FastAPI, React, TypeScript, SQLite, Docker</p>
+</div>
+<div class="modal-footer">
+<a class="modal-btn-primary" href="https://github.com/ghodkeadityarao/Data-Question-Agent" rel="noopener noreferrer" style="margin-right: 0.75rem;" target="_blank">View on GitHub</a>
+<a class="modal-btn-primary" href="https://data-question-agent.onrender.com/" rel="noopener noreferrer" target="_blank">Live Demo</a>
+</div>
+</div>
+</div>
+<div class="modal" id="modal-contract-court">
+<div class="modal-content">
+<button class="close-modal" onclick="closeModal('contract-court')">×</button>
+<div class="modal-header">
+<h3>Contract Court</h3>
+</div>
+<div class="modal-section">
+<h4>Overview</h4>
+<p>Finds which reports a data change will break, agrees a safe plan with the affected teams and enforces it as a contract.</p>
+</div>
+<div class="modal-section">
+<h4>Highlights</h4>
+<ul>
+<li>763 impact tests across 16 sample tables and 33 generated reports.</li>
+</ul>
+</div>
+<div class="modal-section">
+<h4>Stack</h4>
+<p>Databricks, Spark SQL, MLflow, Llama 3.3 70B, Streamlit</p>
+</div>
+<div class="modal-footer">
+<a class="modal-btn-primary" href="https://github.com/ghodkeadityarao/Contract-Court" rel="noopener noreferrer" style="margin-right: 0.75rem;" target="_blank">View on GitHub</a>
+<a class="modal-btn-primary" href="https://contract-court.streamlit.app/" rel="noopener noreferrer" target="_blank">Live Demo</a>
+</div>
+</div>
+</div>
+<div class="modal" id="modal-control-tower">
+<div class="modal-content">
+<button class="close-modal" onclick="closeModal('control-tower')">×</button>
+<div class="modal-header">
+<h3>Wacky-Wheels Control Tower</h3>
+</div>
+<div class="modal-section">
+<h4>Overview</h4>
+<p>Agentic control tower for a just-in-time automaker, on mock enterprise systems. A local LLM reads events, a knowledge graph grounds them and every plan is checked before it runs.</p>
+</div>
+<div class="modal-section">
+<h4>Highlights</h4>
+<ul>
+<li>879 tool calls with 0 failed in a recorded run of 15 events.</li>
+</ul>
+</div>
+<div class="modal-section">
+<h4>Stack</h4>
+<p>Python, Ollama, Qwen2.5 1.5B, networkx, Streamlit</p>
+</div>
+<div class="modal-footer">
+<a class="modal-btn-primary" href="https://github.com/ghodkeadityarao/Wacky-Wheels-Control-Tower" rel="noopener noreferrer" style="margin-right: 0.75rem;" target="_blank">View on GitHub</a>
+<a class="modal-btn-primary" href="https://wacky-wheels-control-tower.streamlit.app/" rel="noopener noreferrer" target="_blank">Live Demo</a>
+</div>
+</div>
+</div>
+<div class="modal" id="modal-zenvest">
+<div class="modal-content">
+<button class="close-modal" onclick="closeModal('zenvest')">×</button>
+<div class="modal-header">
+<h3>Zenvest AI: ETF Recommender</h3>
+</div>
+<div class="modal-section">
+<h4>Overview</h4>
+<p>Turns a plain-English investment goal into explained ETF picks from 2,264 funds. An LLM reads the goal, XGBoost ranks the funds and SHAP explains the ranking.</p>
+</div>
+<div class="modal-section">
+<h4>Highlights</h4>
+<ul>
+<li>LLM read all 42 labelled test goals correctly. Risk levels ordered correctly in 21 of 24 test groups.</li>
+<li>Fund data is a March 2023 snapshot.</li>
+</ul>
+</div>
+<div class="modal-footer">
+<a class="modal-btn-primary" href="https://github.com/ghodkeadityarao/Zenvest-AI" rel="noopener noreferrer" style="margin-right: 0.75rem;" target="_blank">View on GitHub</a>
+<a class="modal-btn-primary" href="https://zenvest-ai.onrender.com/" rel="noopener noreferrer" target="_blank">Live Demo</a>
+</div>
+</div>
+</div>
+<div class="modal" id="modal-highway-drl">
+<div class="modal-content">
+<button class="close-modal" onclick="closeModal('highway-drl')">×</button>
+<div class="modal-header">
+<h3>Highway Merging with Deep Reinforcement Learning</h3>
+</div>
+<div class="modal-section">
+<h4>Overview</h4>
+<p>DQN agents learn to merge onto a highway in simulation and are tested at changing traffic densities. CSCE 642 course project.</p>
+</div>
+<div class="modal-section">
+<h4>Highlights</h4>
+<ul>
+<li>Collision rate of 5.7% for the best agent, against 13.4% for a rule-based driver and 67.2% for a random policy.</li>
+<li>A time-to-collision shield cut a weak agent's collision rate from 44.7% to 21.0%.</li>
+</ul>
+</div>
+<div class="modal-section">
+<h4>Stack</h4>
+<p>Stable-Baselines3, PyTorch, Gymnasium, Gradio</p>
+</div>
+<div class="modal-footer">
+<a class="modal-btn-primary" href="https://github.com/ghodkeadityarao/highway-merge-drl" rel="noopener noreferrer" style="margin-right: 0.75rem;" target="_blank">View on GitHub</a>
+<a class="modal-btn-primary" href="https://ghodkeaditya-highway-merge-drl.hf.space" rel="noopener noreferrer" target="_blank">Live Demo</a>
+</div>
+</div>
+</div>
+<div class="modal" id="modal-chat-docs">
+<div class="modal-content">
+<button class="close-modal" onclick="closeModal('chat-docs')">×</button>
+<div class="modal-header">
+<h3>Chat With Documents</h3>
+</div>
+<div class="modal-section">
+<h4>Overview</h4>
+<p>Upload files, including scanned PDFs, and ask questions. Every answer cites its source.</p>
+</div>
+<div class="modal-section">
+<h4>Highlights</h4>
+<ul>
+<li>Right passage first for 90.5% of 2,000 SQuAD test questions, against 73.6% for the original version.</li>
+</ul>
+</div>
+<div class="modal-footer">
+<a class="modal-btn-primary" href="https://github.com/ghodkeadityarao/Chat-With-Documents" rel="noopener noreferrer" style="margin-right: 0.75rem;" target="_blank">View on GitHub</a>
+<a class="modal-btn-primary" href="https://ask-any-document.streamlit.app/" rel="noopener noreferrer" target="_blank">Live Demo</a>
+</div>
+</div>
+</div>
+<div class="modal" id="modal-k8s-chatbot">
+<div class="modal-content">
+<button class="close-modal" onclick="closeModal('k8s-chatbot')">×</button>
+<div class="modal-header">
+<h3>Kubernetes Docs Chatbot</h3>
+</div>
+<div class="modal-section">
+<h4>Overview</h4>
+<p>Answers Kubernetes questions from 1,122 pages of official documentation with citations, combining keyword and meaning-based search.</p>
+</div>
+<div class="modal-section">
+<h4>Highlights</h4>
+<ul>
+<li>Right page in the top 5 for 92.3% of 78 test questions.</li>
+</ul>
+</div>
+<div class="modal-footer">
+<a class="modal-btn-primary" href="https://github.com/ghodkeadityarao/Kubernetes-Specific-Chatbot" rel="noopener noreferrer" style="margin-right: 0.75rem;" target="_blank">View on GitHub</a>
+<a class="modal-btn-primary" href="https://kubernetes-chatbot.streamlit.app/" rel="noopener noreferrer" target="_blank">Live Demo</a>
+</div>
+</div>
+</div>
+<div class="modal" id="modal-house-edge">
+<div class="modal-content">
+<button class="close-modal" onclick="closeModal('house-edge')">×</button>
+<div class="modal-header">
+<h3>House Edge: Probabilistic Forecasting</h3>
+</div>
+<div class="modal-section">
+<h4>Overview</h4>
+<p>Bayesian model that forecasts slot-machine payout probabilities from spin history. NumPy only.</p>
+</div>
+<div class="modal-section">
+<h4>Highlights</h4>
+<ul>
+<li>Normalized error of 0.018 and 0.015 on 2 datasets, against a baseline of 1.00.</li>
+</ul>
+</div>
+<div class="modal-footer">
+<a class="modal-btn-primary" href="https://github.com/ghodkeadityarao/House-Edge" rel="noopener noreferrer" style="margin-right: 0.75rem;" target="_blank">View on GitHub</a>
+</div>
+</div>
+</div>
+<div class="modal" id="modal-doublestack">
+<div class="modal-content">
+<button class="close-modal" onclick="closeModal('doublestack')">×</button>
+<div class="modal-header">
+<h3>DoubleStack: Short Deck PLO5 Poker Bot</h3>
+</div>
+<div class="modal-section">
+<h4>Overview</h4>
+<p>Monte Carlo equity, opponent modelling and a small neural-network advisor.</p>
+</div>
+<div class="modal-section">
+<h4>Highlights</h4>
+<ul>
+<li>Beat all 4 baseline bots and all 22 practice opponents in local matches.</li>
+</ul>
+</div>
+<div class="modal-footer">
+<a class="modal-btn-primary" href="https://github.com/ghodkeadityarao/DoubleStack-PLO5-Bot" rel="noopener noreferrer" style="margin-right: 0.75rem;" target="_blank">View on GitHub</a>
+</div>
+</div>
+</div>
+<div class="modal" id="modal-resumate">
+<div class="modal-content">
+<button class="close-modal" onclick="closeModal('resumate')">×</button>
+<div class="modal-header">
+<h3>ResuMate: Resume Analyzer</h3>
+</div>
+<div class="modal-section">
+<h4>Overview</h4>
+<p>Scores a resume out of 100 from 18 checks, shows the lines behind each lost point, matches a job post and suggests roles. No LLM.</p>
+</div>
+<div class="modal-section">
+<h4>Highlights</h4>
+<ul>
+<li>Role suggestions 83.6% accurate on unseen resumes.</li>
+</ul>
+</div>
+<div class="modal-footer">
+<a class="modal-btn-primary" href="https://github.com/ghodkeadityarao/ResuMate-The-Effortless-Resume-Analysis-Tool" rel="noopener noreferrer" style="margin-right: 0.75rem;" target="_blank">View on GitHub</a>
+</div>
+</div>
+</div>
+<div class="modal" id="modal-conv-chatbot">
+<div class="modal-content">
+<button class="close-modal" onclick="closeModal('conv-chatbot')">×</button>
+<div class="modal-header">
+<h3>Conversational AI Chatbot</h3>
+</div>
+<div class="modal-section">
+<h4>Overview</h4>
+<p>Flask chat app with streaming Gemini replies, instant answers for time, date and names, and rate limits.</p>
+</div>
+<div class="modal-section">
+<h4>Highlights</h4>
+<ul>
+<li>104 of 105 hand-written test messages handled correctly by the quick-answer rules.</li>
+</ul>
+</div>
+<div class="modal-footer">
+<a class="modal-btn-primary" href="https://github.com/ghodkeadityarao/Conversational-AI-Chatbot" rel="noopener noreferrer" style="margin-right: 0.75rem;" target="_blank">View on GitHub</a>
+<a class="modal-btn-primary" href="https://conv-ai-chatbot.onrender.com" rel="noopener noreferrer" target="_blank">Live Demo</a>
+</div>
+</div>
+</div>
+<div class="modal" id="modal-blackjack">
+<div class="modal-content">
+<button class="close-modal" onclick="closeModal('blackjack')">×</button>
+<div class="modal-header">
+<h3>Blackjack Win Probability Calculator</h3>
+</div>
+<div class="modal-section">
+<h4>Overview</h4>
+<p>Simulated win odds over a 6-deck shoe, checked against an exact calculation (worst error 0.74 points).</p>
+</div>
+<div class="modal-footer">
+<a class="modal-btn-primary" href="https://github.com/ghodkeadityarao/Blackjack-Win-Probability" rel="noopener noreferrer" style="margin-right: 0.75rem;" target="_blank">View on GitHub</a>
+<a class="modal-btn-primary" href="https://blackjackwinprobability.streamlit.app" rel="noopener noreferrer" target="_blank">Live Demo</a>
+</div>
+</div>
+</div>
+<div class="modal" id="modal-stocks">
+<div class="modal-content">
+<button class="close-modal" onclick="closeModal('stocks')">×</button>
+<div class="modal-header">
+<h3>Stock Forecasting Study</h3>
+</div>
+<div class="modal-section">
+<h4>Overview</h4>
+<p>Walk-forward tests of 10 models on 8 stocks. No price model beat repeating the last close, while volatility proved predictable.</p>
+</div>
+<div class="modal-footer">
+<a class="modal-btn-primary" href="https://github.com/ghodkeadityarao/Stocks-Prediction-Using-Time-Series-Model" rel="noopener noreferrer" style="margin-right: 0.75rem;" target="_blank">View on GitHub</a>
+</div>
+</div>
+</div>
+<div class="modal" id="modal-loggpt">
+<div class="modal-content">
+<button class="close-modal" onclick="closeModal('loggpt')">×</button>
+<div class="modal-header">
+<h3>LogGPT: IT Log Analyzer (co-built)</h3>
+</div>
+<div class="modal-section">
+<h4>Overview</h4>
+<p>Smart India Hackathon project exploring LLM-based log analysis with Logstash and Elasticsearch.</p>
+</div>
+<div class="modal-footer">
+<a class="modal-btn-primary" href="https://github.com/ghodkeadityarao/SIH-LogGPT" rel="noopener noreferrer" style="margin-right: 0.75rem;" target="_blank">View on GitHub</a>
+</div>
+</div>
+</div>
+
+<script>
+
+/* theme */
+(function(){
+  var root=document.documentElement, saved=null;
+  try{saved=localStorage.getItem('theme')}catch(e){}
+  var dark = saved ? saved==='dark' : (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  root.setAttribute('data-theme', dark?'dark':'light');
+  document.getElementById('theme').addEventListener('click',function(){
+    var d = root.getAttribute('data-theme')!=='dark';
+    root.setAttribute('data-theme', d?'dark':'light');
+    try{localStorage.setItem('theme', d?'dark':'light')}catch(e){}
+  });
+})();
+
+/* mobile menu */
+var menu=document.getElementById('menu'), links=document.getElementById('links');
+menu.addEventListener('click',function(){var o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+links.addEventListener('click',function(e){if(e.target.tagName==='A')links.classList.remove('open')});
+
+/* experience tabs */
+(function(){var tabs=[].slice.call(document.querySelectorAll('.xtab')),ps=[].slice.call(document.querySelectorAll('.xpanel'));
+tabs.forEach(function(t,i){t.addEventListener('click',function(){tabs.forEach(function(x,j){x.classList.toggle('on',j===i);ps[j].hidden=j!==i})})})})();
+/* project tabs + modals (from the earlier build) */
+function showProjects(cat){
+  document.querySelectorAll('.project-category').forEach(function(c){c.classList.remove('active')});
+  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-tab')===cat)});
+  document.getElementById(cat+'-projects').classList.add('active');
+}
+document.querySelectorAll('.tab-btn').forEach(function(b){b.addEventListener('click',function(){showProjects(b.getAttribute('data-tab'))})});
+function showModal(id){document.getElementById('modal-'+id).classList.add('active');document.body.style.overflow='hidden'}
+function closeModal(id){document.getElementById('modal-'+id).classList.remove('active');document.body.style.overflow=''}
+document.addEventListener('click',function(e){if(e.target.classList&&e.target.classList.contains('modal')){e.target.classList.remove('active');document.body.style.overflow=''}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.querySelectorAll('.modal.active').forEach(function(m){m.classList.remove('active')});document.body.style.overflow=''}});
+document.querySelectorAll('[data-open]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var id=a.getAttribute('data-open');var research=['sleep','object-detection','landcover','cityroutex'].indexOf(id)>-1;showProjects(research?'research':'personal');showModal(id)})});
+
+/* active nav */
+var secs=['education','experience','projects','skills','about'].map(function(i){return document.getElementById(i)});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){[].forEach.call(links.querySelectorAll('a'),function(a){a.classList.toggle('on',a.dataset.s===e.target.id)})}
+  })},{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(function(s){io.observe(s)});
+}
+</script>
 </body>
 </html>
